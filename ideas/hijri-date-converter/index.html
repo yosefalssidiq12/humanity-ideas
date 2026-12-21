@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محوّل التاريخ الهجري والميلادي — تحويل فوري بدقة تقويم أم القرى</title>
+<meta name="description" content="حوّل أي تاريخ من الميلادي للهجري والعكس، مع اليوم بالأسبوع، ومواعيد رمضان والسنة الهجرية الجديدة. مجاني وبيشتغل في المتصفح بدون إنترنت.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 80% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(26px,4.4vw,38px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 18px;max-width:65ch;font-size:clamp(14px,2vw,17px)}
+  .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .tabs button{flex:1;font-family:inherit;font-size:15px;font-weight:600;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+  .tabs button.active{background:var(--panel2);color:var(--text);border-color:#3a4a5e}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 130px}
+  label.f{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  input[type=date],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);color:var(--text);
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+  input[type=date]:focus,select:focus{border-color:#3a4a5e}
+  .result{margin-top:18px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .result .big{font-size:clamp(20px,3.4vw,28px);font-weight:700;margin:0 0 4px;color:#eaf6ee}
+  .result .small{color:var(--muted);font-size:14px;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border:1px solid #2b4a37;cursor:pointer}
+  .chips button:hover{background:#16241c}
+  button.primary{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--accent2);background:var(--accent2);color:#04140a;padding:10px 18px;cursor:pointer;margin-top:14px}
+  button.primary:hover{background:var(--accent)}
+  .note{color:#6f7d8b;font-size:13px;margin-top:16px}
+  footer{margin-top:26px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .hidden{display:none}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">مجاني · بدون إعلانات · التحويل بيحصل في متصفحك · بيشتغل بدون إنترنت</span>
+  <h1>محوّل التاريخ الهجري والميلادي</h1>
+  <p class="sub">حوّل أي تاريخ بين الميلادي والهجري في الاتجاهين، مع اليوم بالأسبوع، ومواعيد مهمة زي رمضان والسنة الهجرية الجديدة — بدقة تقويم أم القرى.</p>
+
+  <div class="tabs" role="tablist">
+    <button id="tabG2H" class="active" type="button" role="tab">من ميلادي لهجري</button>
+    <button id="tabH2G" type="button" role="tab">من هجري لميلادي</button>
+  </div>
+
+  <section class="panel">
+    <div id="g2hBox">
+      <div class="fieldrow">
+        <div>
+          <label class="f" for="gDate">التاريخ الميلادي</label>
+          <input type="date" id="gDate">
+        </div>
+      </div>
+    </div>
+
+    <div id="h2gBox" class="hidden">
+      <div class="fieldrow">
+        <div>
+          <label class="f" for="hYear">السنة الهجرية</label>
+          <select id="hYear"></select>
+        </div>
+        <div>
+          <label class="f" for="hMonth">الشهر</label>
+          <select id="hMonth"></select>
+        </div>
+        <div>
+          <label class="f" for="hDay">اليوم</label>
+          <select id="hDay"></select>
+        </div>
+      </div>
+    </div>
+
+    <button class="primary" id="convertBtn" type="button">حوّل</button>
+
+    <div class="result">
+      <p class="big" id="resultMain">—</p>
+      <p class="small" id="resultSub"></p>
+    </div>
+
+    <div class="chips">
+      <button type="button" data-chip="today">النهارده</button>
+      <button type="button" data-chip="ramadan">١ رمضان الجاي</button>
+      <button type="button" data-chip="newyear">١ محرم الجاي</button>
+      <button type="button" data-chip="hijriyear">السنة الهجرية دلوقتي</button>
+    </div>
+
+    <p class="note">الحساب على أساس تقويم أم القرى (اللي بتستخدمه السعودية)، وده أدق تقويم هجري متاح. الفرق ممكن يكون يوم واحد في بعض الدول اللي بتعتمد رؤية الهلال، خصوصًا في بداية الشهر.</p>
+  </section>
+
+  <footer>
+    <span>من مشروع «أفكار البشرية» — فكرة كل ساعة.</span>
+    <span>التحويل بيحصل جوه متصفحك بالكامل.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var MONTHS = ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+  var WEEKDAYS = ['الأحد','الاتنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var fmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' });
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function hijriParts(ms) {
+    var parts = fmt.formatToParts(new Date(ms));
+    var out = {};
+    parts.forEach(function (p) { if (p.type !== 'literal') out[p.type] = p.value; });
+    // some engines suffix the year with " AH"
+    var y = parseInt(String(out.year).replace(/[^0-9]/g, ''), 10);
+    return { y: y, m: parseInt(out.month, 10), d: parseInt(out.day, 10) };
+  }
+
+  function utcDay(ms) { return Math.floor(ms / 86400000); }
+  function dayMs(dayIndex) { return dayIndex * 86400000 + 43200000; } // noon UTC, avoids DST edges
+
+  function hijriOrdinal(h) { return h.y * 10000 + h.m * 100 + h.d; }
+
+  // Inverse of the Umm al-Qura calendar: binary search for the Gregorian day
+  // whose Hijri date equals the requested one.
+  function gregorianFromHijri(y, m, d) {
+    var target = y * 10000 + m * 100 + d;
+    // analytic estimate, accurate to about a day for 1950-2060; the search below widens if not
+    var approxDays = Math.round((y - 1) * 354.36707 + (m - 1) * 29.5305 + (d - 1)) - 492149;
+    var lo = approxDays - 10, hi = approxDays + 10;
+    while (hijriOrdinal(hijriParts(dayMs(lo))) >= target) { lo -= 30; if (approxDays - lo > 800) break; }
+    while (hijriOrdinal(hijriParts(dayMs(hi))) < target) { hi += 30; if (hi - approxDays > 800) break; }
+    while (lo < hi) {
+      var mid = Math.floor((lo + hi) / 2);
+      if (hijriOrdinal(hijriParts(dayMs(mid))) < target) lo = mid + 1;
+      else hi = mid;
+    }
+    var found = hijriParts(dayMs(lo));
+    if (found.y === y && found.m === m && found.d === d) return new Date(dayMs(lo));
+    return null;
+  }
+
+  function nextHijriOccurrence(fromDate, month, day) {
+    var startDay = utcDay(fromDate.getTime());
+    for (var i = 0; i <= 400; i++) {
+      var h = hijriParts(dayMs(startDay + i));
+      if (h.m === month && h.d === day) return { date: new Date(dayMs(startDay + i)), hijri: h };
+    }
+    return null;
+  }
+
+  function formatGregorian(date) {
+    return date.getUTCDate() + ' ' + ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][date.getUTCMonth()] + ' ' + date.getUTCFullYear();
+  }
+
+  function formatHijri(h) {
+    return h.d + ' ' + MONTHS[h.m - 1] + ' ' + h.y + ' هـ';
+  }
+
+  function weekdayOf(date) { return WEEKDAYS[date.getUTCDay()]; }
+
+  function isoValue(date) { return date.getUTCFullYear() + '-' + pad(date.getUTCMonth() + 1) + '-' + pad(date.getUTCDate()); }
+
+  function parseIso(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    if (!m) return null;
+    return new Date(Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10), 12, 0, 0));
+  }
+
+  var el = {
+    tabG2H: document.getElementById('tabG2H'),
+    tabH2G: document.getElementById('tabH2G'),
+    g2hBox: document.getElementById('g2hBox'),
+    h2gBox: document.getElementById('h2gBox'),
+    gDate: document.getElementById('gDate'),
+    hYear: document.getElementById('hYear'),
+    hMonth: document.getElementById('hMonth'),
+    hDay: document.getElementById('hDay'),
+    convertBtn: document.getElementById('convertBtn'),
+    main: document.getElementById('resultMain'),
+    sub: document.getElementById('resultSub'),
+    toast: document.getElementById('toast')
+  };
+
+  var mode = 'g2h';
+  var today = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate(), 12, 0, 0));
+
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    setTimeout(function () { el.toast.classList.remove('show'); }, 1500);
+  }
+
+  function fillHijriSelects() {
+    var nowH = hijriParts(today.getTime());
+    var years = [];
+    for (var y = nowH.y - 3; y <= nowH.y + 3; y++) years.push(y);
+    el.hYear.innerHTML = years.map(function (y) { return '<option value="' + y + '">' + y + '</option>'; }).join('');
+    el.hMonth.innerHTML = MONTHS.map(function (name, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + ' — ' + name + '</option>'; }).join('');
+    var days = [];
+    for (var d = 1; d <= 30; d++) days.push('<option value="' + d + '">' + d + '</option>');
+    el.hDay.innerHTML = days.join('');
+    el.hYear.value = String(nowH.y);
+    el.hMonth.value = String(nowH.m);
+    el.hDay.value = String(nowH.d);
+  }
+
+  function renderG2H(date) {
+    var h = hijriParts(date.getTime());
+    el.main.textContent = formatHijri(h);
+    el.sub.textContent = formatGregorian(date) + ' — ' + weekdayOf(date) + ' · بالهجري: ' + h.y + '/' + pad(h.m) + '/' + pad(h.d);
+  }
+
+  function renderH2G(date, h) {
+    el.main.textContent = formatGregorian(date);
+    el.sub.textContent = formatHijri(h) + ' — ' + weekdayOf(date);
+  }
+
+  function convert() {
+    if (mode === 'g2h') {
+      var g = parseIso(el.gDate.value);
+      if (!g) { el.main.textContent = 'اختار تاريخ'; el.sub.textContent = ''; return; }
+      renderG2H(g);
+    } else {
+      var y = parseInt(el.hYear.value, 10), m = parseInt(el.hMonth.value, 10), d = parseInt(el.hDay.value, 10);
+      var date = gregorianFromHijri(y, m, d);
+      if (!date) { el.main.textContent = 'الشهر ده مالوش ' + d + ' يوم في السنة دي'; el.sub.textContent = 'جرّب يوم أقل — بعض الشهور الهجرية 29 يوم.'; return; }
+      renderH2G(date, { y: y, m: m, d: d });
+    }
+  }
+
+  function switchMode(next) {
+    mode = next;
+    if (next === 'g2h') {
+      el.tabG2H.classList.add('active'); el.tabH2G.classList.remove('active');
+      el.g2hBox.classList.remove('hidden'); el.h2gBox.classList.add('hidden');
+    } else {
+      el.tabH2G.classList.add('active'); el.tabG2H.classList.remove('active');
+      el.h2gBox.classList.remove('hidden'); el.g2hBox.classList.add('hidden');
+    }
+    convert();
+  }
+
+  el.tabG2H.addEventListener('click', function () { switchMode('g2h'); });
+  el.tabH2G.addEventListener('click', function () { switchMode('h2g'); });
+  el.convertBtn.addEventListener('click', convert);
+  el.gDate.addEventListener('change', convert);
+  [el.hYear, el.hMonth, el.hDay].forEach(function (s) { s.addEventListener('change', convert); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chips button'), function (btn) {
+    btn.addEventListener('click', function () {
+      var kind = btn.getAttribute('data-chip');
+      if (kind === 'today') {
+        switchMode('g2h'); el.gDate.value = isoValue(today); convert();
+      } else if (kind === 'ramadan') {
+        var r = nextHijriOccurrence(today, 9, 1);
+        if (r) { switchMode('h2g'); el.hYear.value = String(r.hijri.y); el.hMonth.value = '9'; el.hDay.value = '1'; renderH2G(r.date, r.hijri); }
+      } else if (kind === 'newyear') {
+        var n = nextHijriOccurrence(today, 1, 1);
+        if (n) { switchMode('h2g'); el.hYear.value = String(n.hijri.y); el.hMonth.value = '1'; el.hDay.value = '1'; renderH2G(n.date, n.hijri); }
+      } else if (kind === 'hijriyear') {
+        var h = hijriParts(today.getTime());
+        el.main.textContent = 'احنا في سنة ' + h.y + ' هـ';
+        el.sub.textContent = 'النهارده ' + formatHijri(h) + ' — ' + weekdayOf(today);
+        showToast('السنة الهجرية الحالية');
+      }
+    });
+  });
+
+  fillHijriSelects();
+  el.gDate.value = isoValue(today);
+  convert();
+
+  window.__hijri = {
+    hijriParts: hijriParts,
+    gregorianFromHijri: gregorianFromHijri,
+    nextHijriOccurrence: nextHijriOccurrence,
+    formatHijri: formatHijri,
+    formatGregorian: formatGregorian,
+    weekdayOf: weekdayOf,
+    MONTHS: MONTHS
+  };
+})();
+</script>
+</body>
+</html>
