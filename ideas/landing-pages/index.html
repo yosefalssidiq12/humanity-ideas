@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لاندات سريعة — هيدلاين و3 أقسام وCTA جاهزين من اسم المنتج</title>
+<meta name="description" content="اكتب المنتج والجمهور والمشكلة، وهتطلعلك صفحة هبوط كاملة (هيدلاين + 3 أقسام + CTA) بمعاينة حقيقية وملف HTML جاهز للتحميل.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">بيشتغل جوه متصفحك · مجاني · مفيش أي API</span>
+  <h1>لاندات سريعة — هيدلاين و3 أقسام وCTA جاهزين من اسم المنتج</h1>
+  <p class="sub">اكتب المنتج والجمهور والمشكلة، وهتطلعلك صفحة هبوط كاملة (هيدلاين + 3 أقسام + CTA) بمعاينة حقيقية وملف HTML جاهز للتحميل.</p>
+<div class="panel">
+  <h2>بيانات المنتج</h2>
+  <div class="grid2">
+    <div><label class="f" for="brand">اسم البراند</label><input type="text" id="brand" placeholder="نور"></div>
+    <div><label class="f" for="product">المنتج</label><input type="text" id="product" placeholder="سيروم فيتامين C"></div>
+    <div><label class="f" for="audience">الجمهور</label><input type="text" id="audience" placeholder="بنات 20-35 عندهم بقع في الوش"></div>
+    <div><label class="f" for="problem">المشكلة اللي بيحلها</label><input type="text" id="problem" placeholder="البقع والبشرة الباهتة"></div>
+    <div><label class="f" for="benefit">الفايدة الأساسية</label><input type="text" id="benefit" placeholder="بشرة موحدة اللون في 4 أسابيع"></div>
+    <div><label class="f" for="proof">دليل/دليل اجتماعي</label><input type="text" id="proof" placeholder="أكتر من 3000 عميلة"></div>
+    <div><label class="f" for="offer">العرض/السعر</label><input type="text" id="offer" placeholder="خصم 20% أول طلب"></div>
+    <div><label class="f" for="cta">الزرار (CTA)</label><input type="text" id="cta" placeholder="اطلبي دلوقتي"></div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="build" type="button">اعمل الصفحة</button>
+    <button id="sample" type="button">حمّل مثال</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>الهيدلاين — 3 نسخ للاختبار</h2>
+  <div class="rows" id="headlines"><div class="out empty">لسه مفيش حاجة.</div></div>
+</div>
+
+<div class="panel">
+  <h2>الأقسام</h2>
+  <div class="rows" id="sections"><div class="out empty">—</div></div>
+  <div class="actions">
+    <button id="copyText" type="button" disabled>انسخ كل النص</button>
+    <button id="downloadHtml" type="button" disabled>نزّل صفحة HTML</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>معاينة</h2>
+  <div id="preview" style="background:#fff;color:#111;border-radius:12px;padding:22px;min-height:80px">—</div>
+</div>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>نسخة تعمل محليًا — المدخلات بتتحول لصفحة كاملة قابلة للنسخ والتحميل.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[c]; });
+  }
+
+  function requireField(v, fallback) { return (v && v.trim()) ? v.trim() : fallback; }
+
+  function buildLanding(input) {
+    var d = {
+      brand: requireField(input.brand, 'البراند'),
+      product: requireField(input.product, 'المنتج'),
+      audience: requireField(input.audience, 'الجمهور'),
+      problem: requireField(input.problem, 'المشكلة'),
+      benefit: requireField(input.benefit, 'الفايدة'),
+      proof: requireField(input.proof, 'عملاء حقيقيين'),
+      offer: requireField(input.offer, 'عرض خاص'),
+      cta: requireField(input.cta, 'ابدأ دلوقتي')
+    };
+    var headlines = [
+      { angle: 'مباشر', text: d.product + ': ' + d.benefit + ' — من غير كلام كتير.' },
+      { angle: 'وجع', text: 'لو ' + d.problem + ' مضايقك، الحل مش أكتر من ' + d.product + '.' },
+      { angle: 'نتيجة', text: d.benefit + ' لـ ' + d.audience + ' — بـ ' + d.product + '.' }
+    ];
+    var sections = [
+      {
+        title: 'المشكلة',
+        body: 'كثير من ' + d.audience + ' بيعانوا من ' + d.problem + '، والحلول اللي جرّبوها يا إما بطيئة يا إما بتكلّف كتير. ' + d.product + ' اتعمل عشان يقفل الفجوة دي من أول استخدام.'
+      },
+      {
+        title: 'ليه ' + d.product + '؟',
+        body: d.benefit + '. وده اللي بيميّزه: نتيجة واضحة تقدر تلاحظها بنفسك، من غير خطوات معقدة ولا وقت ضايع. ' + d.proof + ' جرّبوه قبل كده.'
+      },
+      {
+        title: 'الخطوة الجاية',
+        body: 'ابدأ النهارده مع ' + d.offer + '. لو مش عاجبك، رجّعه — مفيش أي مخاطرة عليك، وكل حاجة بتوصل بسرعة.'
+      }
+    ];
+    var html = buildHtml(d, headlines[0].text, sections);
+    return { data: d, headlines: headlines, sections: sections, html: html };
+  }
+
+  function buildHtml(d, headline, sections) {
+    var secs = sections.map(function (s) {
+      return '<section><h2>' + esc(s.title) + '</h2><p>' + esc(s.body) + '</p></section>';
+    }).join('\n');
+    return '<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+      '<title>' + esc(d.product) + ' — ' + esc(d.brand) + '</title>\n' +
+      '<style>body{font-family:system-ui,Tahoma,Arial,sans-serif;line-height:1.8;margin:0;color:#111;background:#fff}' +
+      '.wrap{max-width:720px;margin:0 auto;padding:48px 20px}' +
+      'h1{font-size:clamp(26px,5vw,40px);line-height:1.3;margin:0 0 14px}' +
+      '.lead{font-size:18px;color:#444;margin:0 0 26px}' +
+      'section{border-top:1px solid #eee;padding:18px 0}h2{font-size:20px;margin:0 0 6px}' +
+      '.cta{display:inline-block;background:#111;color:#fff;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:700;margin-top:18px}' +
+      '.offer{color:#0a7d33;font-weight:700}</style>\n</head>\n<body>\n<div class="wrap">\n' +
+      '<h1>' + esc(headline) + '</h1>\n' +
+      '<p class="lead">' + esc(d.benefit) + ' — ' + esc(d.product) + ' من ' + esc(d.brand) + '.</p>\n' +
+      secs + '\n' +
+      '<p class="offer">' + esc(d.offer) + '</p>\n' +
+      '<a class="cta" href="#order">' + esc(d.cta) + '</a>\n' +
+      '</div>\n</body>\n</html>\n';
+  }
+
+  function plainText(result) {
+    var out = [];
+    out.push(result.data.brand + ' — ' + result.data.product);
+    out.push('');
+    result.headlines.forEach(function (h, i) { out.push('هيدلاين ' + (i + 1) + ' (' + h.angle + '): ' + h.text); });
+    out.push('');
+    result.sections.forEach(function (s, i) { out.push((i + 1) + '. ' + s.title + '\n' + s.body); });
+    out.push('');
+    out.push('CTA: ' + result.data.cta + ' | ' + result.data.offer);
+    return out.join('\n');
+  }
+
+  var el = {
+    brand: document.getElementById('brand'), product: document.getElementById('product'),
+    audience: document.getElementById('audience'), problem: document.getElementById('problem'),
+    benefit: document.getElementById('benefit'), proof: document.getElementById('proof'),
+    offer: document.getElementById('offer'), cta: document.getElementById('cta'),
+    headlines: document.getElementById('headlines'), sections: document.getElementById('sections'),
+    preview: document.getElementById('preview'), copyText: document.getElementById('copyText'),
+    downloadHtml: document.getElementById('downloadHtml')
+  };
+
+  var result = null;
+
+  function readForm() {
+    var o = {};
+    ['brand','product','audience','problem','benefit','proof','offer','cta'].forEach(function (k) { o[k] = el[k].value; });
+    return o;
+  }
+
+  function render() {
+    result = buildLanding(readForm());
+    el.headlines.innerHTML = result.headlines.map(function (h, i) {
+      return '<div class="row"><div class="n">' + (i + 1) + '</div><div class="t">' + esc(h.text) +
+        ' <span class="tag">' + h.angle + '</span></div></div>';
+    }).join('');
+    el.sections.innerHTML = result.sections.map(function (s, i) {
+      return '<div class="row"><div class="n">' + (i + 1) + '</div><div class="t"><b>' + esc(s.title) + '</b><br>' + esc(s.body) + '</div></div>';
+    }).join('');
+    el.preview.innerHTML = '<h1 style="font-size:26px;margin:0 0 10px">' + esc(result.headlines[0].text) + '</h1>' +
+      '<p style="color:#444;margin:0 0 18px">' + esc(result.data.benefit) + ' — ' + esc(result.data.product) + '</p>' +
+      result.sections.map(function (s) {
+        return '<div style="border-top:1px solid #eee;padding:12px 0"><b>' + esc(s.title) + '</b><div>' + esc(s.body) + '</div></div>';
+      }).join('') +
+      '<div style="margin-top:14px;color:#0a7d33;font-weight:700">' + esc(result.data.offer) + '</div>' +
+      '<div style="margin-top:10px"><span style="background:#111;color:#fff;padding:10px 18px;border-radius:8px">' + esc(result.data.cta) + '</span></div>';
+    el.copyText.disabled = false;
+    el.downloadHtml.disabled = false;
+  }
+
+  el.copyText.addEventListener('click', function () {
+    if (!result) return;
+    var text = plainText(result);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast('النص اتنسخ ✓'); }, function () { showToast('النسخ مش متاح'); });
+    } else { showToast('النسخ مش متاح'); }
+  });
+
+  el.downloadHtml.addEventListener('click', function () {
+    if (!result) return;
+    var blob = new Blob([result.html], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = 'landing.html';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  });
+
+  document.getElementById('build').addEventListener('click', render);
+  document.getElementById('sample').addEventListener('click', function () {
+    el.brand.value = 'نور'; el.product.value = 'سيروم فيتامين C';
+    el.audience.value = 'بنات 20-35 عندهم بقع في الوش';
+    el.problem.value = 'البقع والبشرة الباهتة';
+    el.benefit.value = 'بشرة موحدة اللون في 4 أسابيع';
+    el.proof.value = 'أكتر من 3000 عميلة';
+    el.offer.value = 'خصم 20% على أول طلب';
+    el.cta.value = 'اطلبي دلوقتي';
+    render(); showToast('المثال اتحمّل');
+  });
+
+  window.__landing = { buildLanding: buildLanding, plainText: plainText };
+})();
+</script>
+</body>
+</html>
