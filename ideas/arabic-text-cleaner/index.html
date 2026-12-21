@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منقّي النص العربي — نظّف أي نص عربي في ثانية</title>
+<meta name="description" content="أداة مجانية تشيل التشكيل والتطويل والرموز الخفية من النص العربي، تظبّط المسافات وعلامات الترقيم، وتوحّد الأرقام. كل حاجة جوه المتصفح.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel-2:#1c2330; --line:#2a3340;
+    --text:#e6edf3; --muted:#9aa7b4; --accent:#3fb950; --accent-2:#2ea043;
+    --warn:#d29922; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 80% -10%, #17301f 0%, transparent 60%), var(--bg);
+    color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+    line-height:1.7; min-height:100vh;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+  .badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:13px;
+    background:#13251a;color:#7ee787;border:1px solid #23503a;padding:4px 12px;border-radius:999px}
+  h1{font-size:clamp(26px,4vw,40px);margin:0;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:clamp(14px,2vw,17px);margin:0;max-width:70ch}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
+  .panel h2{font-size:14px;font-weight:600;color:var(--muted);margin:0;padding:12px 16px;border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .panel h2 .count{font-variant-numeric:tabular-nums;color:#7d8b99;font-weight:400}
+  textarea{
+    width:100%;min-height:260px;resize:vertical;border:0;outline:none;background:transparent;color:var(--text);
+    font-family:inherit;font-size:16px;line-height:1.9;padding:14px 16px;
+  }
+  textarea::placeholder{color:#5b6672}
+  .out{white-space:pre-wrap;word-break:break-word;padding:14px 16px;min-height:260px;font-size:16px;line-height:1.9}
+  .out.empty{color:#5b6672}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel-2);color:var(--text);padding:10px 18px;cursor:pointer;transition:.15s}
+  button:hover{border-color:#3b4757;background:#222b38}
+  button.primary{background:var(--accent-2);border-color:var(--accent-2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button.ghost{background:transparent}
+  button:active{transform:translateY(1px)}
+  .opts{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .opts h3{margin:0 0 12px;font-size:15px;color:var(--text)}
+  .opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px}
+  label.opt{display:flex;align-items:center;gap:9px;font-size:15px;color:#cfd8e3;cursor:pointer}
+  label.opt input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+  .selects{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .selects label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+  select{font-family:inherit;font-size:14px;background:var(--panel-2);color:var(--text);border:1px solid var(--line);
+    border-radius:8px;padding:7px 10px;cursor:pointer}
+  footer{margin-top:30px;color:#7d8b99;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;
+    background:#1f6f43;color:#eaffef;padding:10px 20px;border-radius:999px;font-size:14px;
+    opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">أداة مجانية · تشتغل جوه متصفحك · مفيش نص بيتبعت لأي سيرفر</span>
+    <h1>منقّي النص العربي</h1>
+    <p class="sub">الصق أي نص عربي منسوخ من PDF أو موقع أو واتساب، وهتلاقي نسخة نظيفة جاهزة للنشر على الجنب التاني. التشكيل والتطويل والرموز الخفية والمسافات الغلط بتتشال لوحدها.</p>
+  </header>
+
+  <div class="grid">
+    <section class="panel">
+      <h2><span>النص الأصلي</span><span class="count" id="countIn">0 حرف</span></h2>
+      <textarea id="input" placeholder="الصق النص هنا…" spellcheck="false" aria-label="النص الأصلي"></textarea>
+    </section>
+    <section class="panel">
+      <h2><span>النص النظيف</span><span class="count" id="countOut">0 حرف</span></h2>
+      <div class="out empty" id="output" aria-live="polite">الناتج هيظهر هنا.</div>
+    </section>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="copyBtn" type="button">انسخ الناتج</button>
+    <button id="pasteBtn" type="button">الصق من الحافظة</button>
+    <button class="ghost" id="clearBtn" type="button">امسح الكل</button>
+  </div>
+
+  <section class="opts">
+    <h3>إيه اللي يتنضّف</h3>
+    <div class="opt-grid">
+      <label class="opt"><input type="checkbox" id="removeTashkeel" checked> إزالة التشكيل (فتحة، ضمة، شدّة…)</label>
+      <label class="opt"><input type="checkbox" id="removeTatweel" checked> إزالة التطويل (ــــ)</label>
+      <label class="opt"><input type="checkbox" id="removeInvisible" checked> إزالة الرموز الخفية</label>
+      <label class="opt"><input type="checkbox" id="fixSpaces" checked> توحيد المسافات الزايدة</label>
+      <label class="opt"><input type="checkbox" id="dropEmptyLines"> حذف السطور الفاضية</label>
+      <label class="opt"><input type="checkbox" id="unifyAlef"> توحيد الألف (أ إ آ ← ا)</label>
+      <label class="opt"><input type="checkbox" id="unifyYa"> توحيد الياء (ى ← ي)</label>
+      <label class="opt"><input type="checkbox" id="fixPunct" checked> تظبيط علامات الترقيم</label>
+    </div>
+    <div class="selects">
+      <label>الأرقام:
+        <select id="digits">
+          <option value="keep" selected>سيبها زي ما هي</option>
+          <option value="arabic">حوّلها لعربي (٠١٢٣)</option>
+          <option value="western">حوّلها لإنجليزي (0123)</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <footer>
+    <span>من مشروع «أفكار البشرية» — فكرة كل ساعة.</span>
+    <span>النسخ واللصق بيشتغلوا في المتصفح بس.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var DIACRITICS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+  var TATWEEL = /\u0640/g;
+  var INVISIBLE = /[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF\u00AD]/g;
+  var ALEF = /[\u0622\u0623\u0625\u0671]/g;
+  var YA = /\u0649/g;
+
+  function convertDigits(text, mode) {
+    if (mode === 'arabic') {
+      return text.replace(/[0-9]/g, function (d) { return String.fromCharCode(0x0660 + parseInt(d, 10)); });
+    }
+    if (mode === 'western') {
+      return text.replace(/[\u0660-\u0669]/g, function (d) { return String.fromCharCode(48 + (d.charCodeAt(0) - 0x0660)); });
+    }
+    return text;
+  }
+
+  var ARABIC_LETTER = /[\u0621-\u064A]/;
+
+  function arabizePunctuation(text) {
+    // ASCII , ? ; become the Arabic marks only when an Arabic letter precedes them,
+    // so English sentences that happen to sit inside the text stay untouched.
+    return text.replace(/([\u0621-\u064A])[ \t]*([,?;])/g, function (m, letter, mark) {
+      return letter + ({ ',': '،', '?': '؟', ';': '؛' })[mark];
+    });
+  }
+
+  function fixPunctuation(text) {
+    var out = text.replace(/[ \t\u00A0]+([،؛؟!.,:])/g, '$1');
+    out = arabizePunctuation(out);
+    out = out.replace(/([،؛؟!])(?=[^\s،؛؟!.,:0-9])/g, '$1 ');
+    return out;
+  }
+
+  function cleanText(input, opts) {
+    if (!input) return '';
+    var t = String(input).replace(/\r\n?/g, '\n');
+    if (opts.removeInvisible) t = t.replace(INVISIBLE, '');
+    if (opts.removeTashkeel) t = t.replace(DIACRITICS, '');
+    if (opts.removeTatweel) t = t.replace(TATWEEL, '');
+    if (opts.unifyAlef) t = t.replace(ALEF, 'ا');
+    if (opts.unifyYa) t = t.replace(YA, 'ي');
+    if (opts.fixSpaces) {
+      t = t.split('\n').map(function (line) {
+        return line.replace(/[ \t\u00A0]+/g, ' ').trim();
+      }).join('\n');
+    }
+    if (opts.fixPunct) t = fixPunctuation(t);
+    t = convertDigits(t, opts.digits || 'keep');
+    if (opts.dropEmptyLines) {
+      t = t.split('\n').filter(function (line) { return line.trim() !== ''; }).join('\n');
+    }
+    return t.replace(/^\s+|\s+$/g, '');
+  }
+
+  var el = {
+    input: document.getElementById('input'),
+    output: document.getElementById('output'),
+    countIn: document.getElementById('countIn'),
+    countOut: document.getElementById('countOut'),
+    copyBtn: document.getElementById('copyBtn'),
+    pasteBtn: document.getElementById('pasteBtn'),
+    clearBtn: document.getElementById('clearBtn'),
+    toast: document.getElementById('toast'),
+    digits: document.getElementById('digits')
+  };
+  var toggles = ['removeTashkeel', 'removeTatweel', 'removeInvisible', 'fixSpaces', 'dropEmptyLines', 'unifyAlef', 'unifyYa', 'fixPunct'];
+
+  function readOpts() {
+    var opts = { digits: el.digits.value };
+    toggles.forEach(function (id) { opts[id] = document.getElementById(id).checked; });
+    return opts;
+  }
+
+  function render() {
+    var raw = el.input.value;
+    var cleaned = cleanText(raw, readOpts());
+    el.countIn.textContent = raw.length + ' حرف';
+    el.countOut.textContent = cleaned.length + ' حرف';
+    if (cleaned) {
+      el.output.textContent = cleaned;
+      el.output.classList.remove('empty');
+    } else {
+      el.output.textContent = 'الناتج هيظهر هنا.';
+      el.output.classList.add('empty');
+    }
+  }
+
+  var timer = null;
+  function scheduleRender() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(render, 120);
+  }
+
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    setTimeout(function () { el.toast.classList.remove('show'); }, 1600);
+  }
+
+  el.input.addEventListener('input', scheduleRender);
+  el.digits.addEventListener('change', render);
+  toggles.forEach(function (id) { document.getElementById(id).addEventListener('change', render); });
+
+  el.copyBtn.addEventListener('click', function () {
+    var text = el.output.classList.contains('empty') ? '' : el.output.textContent;
+    if (!text) { showToast('مفيش نص يتنسخ'); return; }
+    var done = function () { showToast('اتنسخ ✓'); };
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { showToast('النسخ مش متاح في المتصفح ده'); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  el.pasteBtn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function (text) {
+        el.input.value = text; render();
+      }, function () { el.input.focus(); showToast('الصق يدويًا: Ctrl+V'); });
+    } else {
+      el.input.focus(); showToast('الصق يدويًا: Ctrl+V');
+    }
+  });
+
+  el.clearBtn.addEventListener('click', function () {
+    el.input.value = ''; render(); el.input.focus();
+  });
+
+  window.__cleanText = cleanText;
+  render();
+})();
+</script>
+</body>
+</html>
