@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موديريشن كومنتات — عادي/سبام/مسيء، والمشكوك فيه يتراجع يدوي</title>
+<meta name="description" content="الصق كومنتات البوست، وكل كومنت بيتصنّف: عادي، سبام، مسيء، أو مشكوك فيه يروح لقايمة مراجعة يدوية مع سبب التصنيف.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">بيشتغل جوه متصفحك · مفيش كومنتات بتطلع لأي سيرفر · مجاني</span>
+  <h1>موديريشن كومنتات — عادي/سبام/مسيء، والمشكوك فيه يتراجع يدوي</h1>
+  <p class="sub">الصق كومنتات البوست، وكل كومنت بيتصنّف: عادي، سبام، مسيء، أو مشكوك فيه يروح لقايمة مراجعة يدوية مع سبب التصنيف.</p>
+<div class="panel">
+  <h2>الكومنتات</h2>
+  <label class="f" for="raw">كل كومنت في سطر — لو معاك اسم صاحبه اكتبه قبل الكومنت بنقطتين</label>
+  <textarea id="raw" placeholder="مثال:&#10;سارة: الكورس ده غيّر طريقة شغلي، شكرًا&#10;user_8812: اربح 5000 جنيه من البيت — كلمني واتساب 01000000000&#10;محمود: السعر كام؟"></textarea>
+  <div class="chips"><button type="button" id="sample">حمّل مثال</button></div>
+  <div class="actions"><button class="primary" id="run" type="button">صنّف الكومنتات</button></div>
+</div>
+
+<div class="panel">
+  <h2>النتيجة <span class="tag" id="stats">—</span></h2>
+  <div id="table"><div class="out empty">لسه مفيش تصنيف.</div></div>
+</div>
+
+<div class="panel">
+  <h2>قايمة المراجعة اليدوية <span class="tag warn" id="reviewCount">0</span></h2>
+  <div id="review"><div class="out empty">مفيش حاجة محتاجة مراجعة.</div></div>
+  <div class="actions"><button id="exportDecisions" type="button">نزّل قرارات المراجعة CSV</button></div>
+</div>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>القرار النهائي دايمًا ليك — الأداة بتقترح وبتشرح السبب.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+
+  var SPAM = /(اربح|كسب فلوس|استثمار مضمون|دخل إضافي|من البيت|كلمني واتساب|واتس ?اب|dm|inbox|خصم \d|لينك في البايو|سعر خاص|عرض محدود|اشترك الان|free money|crypto|forex|invest now|click here|bit\.ly|t\.me\/|wa\.me\/)/i;
+  var ABUSIVE = /(غبي|حمار|كلب|حقير|تافه|قذر|وسخ|خرا|زفت|انتم فاشلين|مقرف|قلة أدب|idiot|stupid|scum|trash|moron|fuck|shit)/i;
+  var LINK = /(https?:\/\/|www\.|\b\w+\.(com|net|io|ly|me|co)\b)/i;
+  var PHONE = /(?:\+?20|0)?1[0125]\d{8}/;
+  var SHOUT = /^[^a-z\u0621-\u064A]*[A-Z\u0621-\u064A]{12,}/;
+
+  function classify(text, opts) {
+    opts = opts || {};
+    var reasons = [];
+    var score = { spam: 0, abusive: 0 };
+
+    if (SPAM.test(text)) { score.spam += 3; reasons.push('كلمات إعلانية/ربح'); }
+    if (LINK.test(text)) { score.spam += 2; reasons.push('فيه لينك'); }
+    if (PHONE.test(text)) { score.spam += 2; reasons.push('فيه رقم موبايل'); }
+    if (/(.)\1{5,}/.test(text)) { score.spam += 1; reasons.push('حروف مكررة'); }
+    if (text.length > 0 && text === text.toUpperCase() && /[A-Z]{6,}/.test(text)) { score.spam += 1; reasons.push('كله كابيتال'); }
+    if (ABUSIVE.test(text)) { score.abusive += 3; reasons.push('كلمات مسيئة'); }
+    if (opts.duplicate) { score.spam += 2; reasons.push('نفس الكومنت مكرر'); }
+
+    var category, action;
+    if (score.abusive >= 3) { category = 'مسيء'; action = 'حذف'; }
+    else if (score.spam >= 4) { category = 'سبام'; action = 'حذف'; }
+    else if (score.spam >= 1 || score.abusive >= 1) { category = 'مشكوك فيه'; action = 'مراجعة يدوية'; }
+    else { category = 'عادي'; action = 'نشر'; }
+    return { category: category, action: action, reasons: reasons, score: score.spam + score.abusive };
+  }
+
+  function parseComments(raw) {
+    return (raw || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).map(function (line) {
+      var m = line.match(/^([^:：]{1,30})[:：]\s*(.+)$/);
+      return m ? { author: m[1].trim(), text: m[2].trim() } : { author: '—', text: line };
+    });
+  }
+
+  function moderate(raw) {
+    var list = parseComments(raw);
+    var seen = {};
+    var out = list.map(function (c) {
+      var key = c.text.replace(/\s+/g, ' ').toLowerCase();
+      var dup = !!seen[key];
+      seen[key] = true;
+      var r = classify(c.text, { duplicate: dup });
+      return { author: c.author, text: c.text, category: r.category, action: r.action, reasons: r.reasons };
+    });
+    var stats = { total: out.length, normal: 0, spam: 0, abusive: 0, review: 0 };
+    out.forEach(function (o) {
+      if (o.category === 'عادي') stats.normal++;
+      else if (o.category === 'سبام') stats.spam++;
+      else if (o.category === 'مسيء') stats.abusive++;
+      else stats.review++;
+    });
+    return { items: out, stats: stats };
+  }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  var el = { raw: document.getElementById('raw'), table: document.getElementById('table'), review: document.getElementById('review'),
+    stats: document.getElementById('stats'), reviewCount: document.getElementById('reviewCount') };
+  var result = null;
+  var decisions = {};
+
+  function tagFor(cat) {
+    if (cat === 'عادي') return 'tag';
+    if (cat === 'مشكوك فيه') return 'tag warn';
+    return 'tag bad';
+  }
+
+  function render() {
+    result = moderate(el.raw.value);
+    var s = result.stats;
+    el.stats.textContent = s.total + ' كومنت · عادي ' + s.normal + ' · سبام ' + s.spam + ' · مسيء ' + s.abusive + ' · مراجعة ' + s.review;
+    el.table.innerHTML = '<table><tr><th>#</th><th>صاحب الكومنت</th><th>الكومنت</th><th>التصنيف</th><th>السبب</th></tr>' +
+      result.items.map(function (o, i) {
+        return '<tr><td>' + (i + 1) + '</td><td>' + esc(o.author) + '</td><td>' + esc(o.text.slice(0, 90)) + '</td>' +
+          '<td><span class="' + tagFor(o.category) + '">' + o.category + '</span></td><td>' + esc(o.reasons.join('، ') || '—') + '</td></tr>';
+      }).join('') + '</table>';
+
+    var review = result.items.map(function (o, i) { return { o: o, i: i }; }).filter(function (x) { return x.o.category === 'مشكوك فيه'; });
+    el.reviewCount.textContent = review.length;
+    if (!review.length) { el.review.innerHTML = '<div class="out empty">مفيش حاجة محتاجة مراجعة.</div>'; return; }
+    el.review.innerHTML = review.map(function (x) {
+      var key = 'r' + x.i;
+      return '<div class="row"><div class="n">' + (x.i + 1) + '</div><div class="t">' + esc(x.o.text) +
+        ' <span class="tag warn">' + esc(x.o.reasons.join('، ')) + '</span>' +
+        '<div class="actions"><button type="button" data-decide="' + key + '" data-value="احذف">احذف</button>' +
+        '<button type="button" data-decide="' + key + '" data-value="اسمح">اسمح</button>' +
+        '<span class="tag" id="dec-' + key + '">' + (decisions[key] || 'لسه') + '</span></div></div></div>';
+    }).join('');
+    Array.prototype.forEach.call(el.review.querySelectorAll('[data-decide]'), function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-decide');
+        decisions[k] = b.getAttribute('data-value');
+        document.getElementById('dec-' + k).textContent = decisions[k];
+        showToast('اتسجل: ' + decisions[k]);
+      });
+    });
+  }
+
+  document.getElementById('run').addEventListener('click', render);
+
+  document.getElementById('exportDecisions').addEventListener('click', function () {
+    if (!result) { showToast('صنّف الأول'); return; }
+    var rows = [['comment','category','action','reason']];
+    result.items.forEach(function (o, i) {
+      var key = 'r' + i;
+      var action = o.category === 'مشكوك فيه' ? (decisions[key] || 'مراجعة') : o.action;
+      rows.push([o.text, o.category, action, o.reasons.join(' | ')]);
+    });
+    var csv = rows.map(function (r) { return r.map(function (c) { var s = String(c).replace(/"/g, '""'); return /[",\n]/.test(s) ? '"' + s + '"' : s; }).join(','); }).join('\n');
+    var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = 'moderation.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  });
+
+  document.getElementById('sample').addEventListener('click', function () {
+    el.raw.value = 'سارة: الكورس ده غيّر طريقة شغلي، شكرًا\n' +
+      'user_8812: اربح 5000 جنيه من البيت — كلمني واتساب 01000000000\n' +
+      'محمود: السعر كام؟\n' +
+      'نور: أنت غبي ومش فاهم حاجة\n' +
+      'ahmed: الكورس ده غيّر طريقة شغلي، شكرًا\n' +
+      'x_marketing: خصم 50% لفترة محدودة — لينك في البايو https://bit.ly/xyz';
+    showToast('المثال اتحمّل');
+  });
+
+  window.__mod = { moderate: moderate, classify: classify, parseComments: parseComments };
+})();
+</script>
+</body>
+</html>
