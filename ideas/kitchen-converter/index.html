@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محوّل وحدات المطبخ — كوب وملعقة وجرام لأي مكوّن</title>
+<meta name="description" content="حوّل أي مقدار في وصفة بين الكوب والملعقة والجرام والملليلتر والأونصة، بمعاملات كل مكوّن (دقيق، سكر، أرز، لبن، زبدة…) مش بمعدل واحد للكل.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">بيشتغل جوه متصفحك · مجاني · بدون إنترنت</span>
+  <h1>محوّل وحدات المطبخ — كوب وملعقة وجرام لأي مكوّن</h1>
+  <p class="sub">حوّل أي مقدار في وصفة بين الكوب والملعقة والجرام والملليلتر والأونصة، بمعاملات كل مكوّن (دقيق، سكر، أرز، لبن، زبدة…) مش بمعدل واحد للكل.</p>
+<div class="panel">
+  <h2>المقدار</h2>
+  <div class="grid2">
+    <div><label class="f" for="amount">الكمية</label><input type="number" id="amount" value="1" min="0" step="0.01"></div>
+    <div><label class="f" for="unit">الوحدة</label>
+      <select id="unit">
+        <option value="cup">كوب</option>
+        <option value="tbsp">ملعقة كبيرة</option>
+        <option value="tsp">ملعقة صغيرة</option>
+        <option value="ml">ملليلتر</option>
+        <option value="g">جرام</option>
+        <option value="oz">أونصة</option>
+      </select>
+    </div>
+    <div><label class="f" for="ingredient">المكوّن</label>
+      <select id="ingredient">
+        <option value="water">ماء</option>
+        <option value="milk">لبن</option>
+        <option value="flour" selected>دقيق</option>
+        <option value="sugar">سكر</option>
+        <option value="rice">أرز</option>
+        <option value="butter">زبدة</option>
+        <option value="oil">زيت</option>
+        <option value="honey">عسل</option>
+        <option value="cocoa">كاكاو</option>
+        <option value="salt">ملح</option>
+      </select>
+    </div>
+  </div>
+  <div class="actions"><button class="primary" id="convert" type="button">حوّل</button></div>
+</div>
+
+<div class="panel">
+  <h2>النتيجة</h2>
+  <div class="out empty" id="head">—</div>
+  <div id="table" style="margin-top:12px"></div>
+</div>
+
+<div class="panel">
+  <h2>معادلات ثابتة تحفظها</h2>
+  <div class="rows" id="refs"></div>
+</div>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>الوصفات الأجنبية بتبقى بالكوب — والحساب هنا بمعامل كل مكوّن.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+
+  var VOLUME = { cup: 240, tbsp: 15, tsp: 5, ml: 1 };
+  var OZ = 28.3495;
+
+  // grams per millilitre for each ingredient
+  var DENSITY = {
+    water: 1.0, milk: 1.03, flour: 0.5, sugar: 0.85, rice: 0.9,
+    butter: 0.96, oil: 0.92, honey: 1.42, cocoa: 0.42, salt: 1.2
+  };
+
+  var NAMES = {
+    water: 'ماء', milk: 'لبن', flour: 'دقيق', sugar: 'سكر', rice: 'أرز',
+    butter: 'زبدة', oil: 'زيت', honey: 'عسل', cocoa: 'كاكاو', salt: 'ملح'
+  };
+
+  function round(n) {
+    if (n >= 100) return Math.round(n);
+    return Math.round(n * 100) / 100;
+  }
+
+  function toMl(amount, unit, ingredient) {
+    var d = DENSITY[ingredient] || 1;
+    if (unit === 'g') return amount / d;
+    if (unit === 'oz') return (amount * OZ) / d;
+    return amount * (VOLUME[unit] || 1);
+  }
+
+  function convert(amount, unit, ingredient) {
+    var ml = toMl(amount, unit, ingredient);
+    var d = DENSITY[ingredient] || 1;
+    var grams = ml * d;
+    return {
+      ingredient: ingredient,
+      name: NAMES[ingredient] || ingredient,
+      ml: round(ml),
+      grams: round(grams),
+      cups: round(ml / VOLUME.cup),
+      tbsp: round(ml / VOLUME.tbsp),
+      tsp: round(ml / VOLUME.tsp),
+      oz: round(grams / OZ)
+    };
+  }
+
+  var REFS = [
+    '1 كوب = 240 مل = 16 ملعقة كبيرة',
+    '1 ملعقة كبيرة = 15 مل = 3 ملاعق صغيرة',
+    '1 ملعقة صغيرة = 5 مل',
+    '1 أونصة = 28.35 جرام',
+    'كوب دقيق ≈ 120 جرام · كوب سكر ≈ 204 جرام · كوب أرز ≈ 216 جرام',
+    'كوب لبن ≈ 247 جرام · كوب زبدة ≈ 230 جرام · كوب عسل ≈ 341 جرام'
+  ];
+
+  var el = { amount: document.getElementById('amount'), unit: document.getElementById('unit'),
+    ingredient: document.getElementById('ingredient'), head: document.getElementById('head'), table: document.getElementById('table') };
+
+  function render() {
+    var amount = parseFloat(el.amount.value);
+    if (!isFinite(amount) || amount < 0) { el.head.textContent = 'اكتب كمية صحيحة.'; el.head.classList.add('empty'); el.table.innerHTML = ''; return; }
+    var r = convert(amount, el.unit.value, el.ingredient.value);
+    el.head.textContent = amount + ' ' + ({ cup: 'كوب', tbsp: 'ملعقة كبيرة', tsp: 'ملعقة صغيرة', ml: 'مل', g: 'جرام', oz: 'أونصة' })[el.unit.value] + ' من ' + r.name;
+    el.head.classList.remove('empty');
+    var rows = [
+      ['كوب', r.cups], ['ملعقة كبيرة', r.tbsp], ['ملعقة صغيرة', r.tsp],
+      ['ملليلتر', r.ml], ['جرام', r.grams], ['أونصة', r.oz]
+    ];
+    el.table.innerHTML = '<table><tr><th>الوحدة</th><th>المقدار</th></tr>' +
+      rows.map(function (x) { return '<tr><td>' + x[0] + '</td><td><b>' + x[1] + '</b></td></tr>'; }).join('') + '</table>';
+  }
+
+  document.getElementById('convert').addEventListener('click', render);
+  el.unit.addEventListener('change', render);
+  el.ingredient.addEventListener('change', render);
+  el.amount.addEventListener('input', render);
+
+  document.getElementById('refs').innerHTML = REFS.map(function (r) { return '<div class="row"><div class="t">' + r + '</div></div>'; }).join('');
+  render();
+
+  window.__kitchen = { convert: convert, toMl: toMl, DENSITY: DENSITY };
+})();
+</script>
+</body>
+</html>
