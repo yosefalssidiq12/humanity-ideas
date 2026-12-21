@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد توقيع إيميل — HTML نضيف يشتغل في جيميل وأوتلوك</title>
+<meta name="description" content="اكتب بياناتك، وهتطلعلك توقيع إيميل احترافي بمعاينة حقيقية وكود HTML جاهز للنسخ — من غير صور ولا خدمات خارجية.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">بيشتغل جوه متصفحك · مجاني · بدون أي خدمة خارجية</span>
+  <h1>مولّد توقيع إيميل — HTML نضيف يشتغل في جيميل وأوتلوك</h1>
+  <p class="sub">اكتب بياناتك، وهتطلعلك توقيع إيميل احترافي بمعاينة حقيقية وكود HTML جاهز للنسخ — من غير صور ولا خدمات خارجية.</p>
+<div class="panel">
+  <h2>بياناتك</h2>
+  <div class="grid2">
+    <div><label class="f" for="name">الاسم</label><input type="text" id="name" placeholder="يوسف الصديق"></div>
+    <div><label class="f" for="title">المسمى الوظيفي</label><input type="text" id="title" placeholder="مدير تسويق"></div>
+    <div><label class="f" for="company">الشركة</label><input type="text" id="company" placeholder="IMFND"></div>
+    <div><label class="f" for="phone">الموبايل</label><input type="text" id="phone" placeholder="+20 155 600 4251"></div>
+    <div><label class="f" for="email">الإيميل</label><input type="text" id="email" placeholder="you@example.com"></div>
+    <div><label class="f" for="website">الموقع</label><input type="text" id="website" placeholder="example.com"></div>
+    <div><label class="f" for="linkedin">لينكد إن (اختياري)</label><input type="text" id="linkedin" placeholder="linkedin.com/in/username"></div>
+    <div><label class="f" for="color">اللون</label>
+      <select id="color">
+        <option value="#0f766e">أخضر مزرق</option>
+        <option value="#1d4ed8">أزرق</option>
+        <option value="#7c3aed">بنفسجي</option>
+        <option value="#b45309">برتقالي غامق</option>
+        <option value="#111827">أسود</option>
+      </select>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="build" type="button">اعمل التوقيع</button>
+    <button id="sample" type="button">حمّل مثال</button>
+    <button id="copyHtml" type="button" disabled>انسخ كود HTML</button>
+    <button id="downloadHtml" type="button" disabled>نزّل .html</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>المعاينة</h2>
+  <div id="preview" style="background:#fff;border-radius:12px;padding:20px;color:#111">—</div>
+</div>
+
+<div class="panel">
+  <h2>كود HTML</h2>
+  <div class="out empty" id="code">—</div>
+</div>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>التوقيع بيتلصق في إعدادات جيميل/أوتلوك زي ما هو.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  function cleanUrl(u) {
+    var t = String(u || '').trim();
+    if (!t) return '';
+    if (!/^https?:\/\//i.test(t)) t = 'https://' + t;
+    return t;
+  }
+
+  function displayUrl(u) {
+    return String(u || '').trim().replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  }
+
+  function buildSignature(input) {
+    var name = (input.name || '').trim() || 'اسمك';
+    var title = (input.title || '').trim();
+    var company = (input.company || '').trim();
+    var phone = (input.phone || '').trim();
+    var email = (input.email || '').trim();
+    var site = (input.website || '').trim();
+    var linkedin = (input.linkedin || '').trim();
+    var color = input.color || '#0f766e';
+
+    var roleLine = [title, company].filter(Boolean).join(' — ');
+    var contactBits = [];
+    if (phone) contactBits.push('<a href="tel:' + esc(phone.replace(/\s+/g, '')) + '" style="color:#334155;text-decoration:none">' + esc(phone) + '</a>');
+    if (email) contactBits.push('<a href="mailto:' + esc(email) + '" style="color:' + color + ';text-decoration:none">' + esc(email) + '</a>');
+    if (site) contactBits.push('<a href="' + esc(cleanUrl(site)) + '" style="color:' + color + ';text-decoration:none">' + esc(displayUrl(site)) + '</a>');
+    if (linkedin) contactBits.push('<a href="' + esc(cleanUrl(linkedin)) + '" style="color:' + color + ';text-decoration:none">LinkedIn</a>');
+
+    var html = '<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#111827;line-height:1.5">' +
+      '<tr><td style="padding:0 0 0 14px;border-left:3px solid ' + color + '">' +
+      '<div style="font-size:16px;font-weight:700;color:#111827">' + esc(name) + '</div>' +
+      (roleLine ? '<div style="color:#475569;font-size:12px;margin-top:2px">' + esc(roleLine) + '</div>' : '') +
+      (contactBits.length ? '<div style="margin-top:8px;font-size:12px;color:#334155">' + contactBits.join('<span style="color:#cbd5e1"> · </span>') + '</div>' : '') +
+      '</td></tr></table>';
+
+    var plain = [name, roleLine].filter(Boolean).join('\n') + '\n' + [phone, email, displayUrl(site), linkedin ? displayUrl(linkedin) : ''].filter(Boolean).join(' · ');
+    return { html: html, plain: plain, name: name };
+  }
+
+  var el = { preview: document.getElementById('preview'), code: document.getElementById('code'),
+    copyHtml: document.getElementById('copyHtml'), downloadHtml: document.getElementById('downloadHtml') };
+  var current = null;
+
+  function readForm() {
+    var o = {};
+    ['name','title','company','phone','email','website','linkedin','color'].forEach(function (k) { o[k] = document.getElementById(k).value; });
+    return o;
+  }
+
+  function render() {
+    current = buildSignature(readForm());
+    el.preview.innerHTML = current.html;
+    el.code.textContent = current.html;
+    el.code.classList.remove('empty');
+    el.copyHtml.disabled = false;
+    el.downloadHtml.disabled = false;
+  }
+
+  document.getElementById('build').addEventListener('click', render);
+  el.copyHtml.addEventListener('click', function () {
+    if (!current) return;
+    var done = function () { showToast('الكود اتنسخ ✓'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(current.html).then(done, fallback);
+    else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = current.html; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { showToast('النسخ مش متاح'); }
+      document.body.removeChild(ta);
+    }
+  });
+  el.downloadHtml.addEventListener('click', function () {
+    if (!current) return;
+    var blob = new Blob(['<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><body>' + current.html + '</body></html>'], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = 'signature.html';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  });
+  document.getElementById('sample').addEventListener('click', function () {
+    document.getElementById('name').value = 'يوسف الصديق';
+    document.getElementById('title').value = 'مدير تسويق';
+    document.getElementById('company').value = 'IMFND';
+    document.getElementById('phone').value = '+20 155 600 4251';
+    document.getElementById('email').value = 'you@example.com';
+    document.getElementById('website').value = 'example.com';
+    document.getElementById('linkedin').value = 'linkedin.com/in/youssef';
+    render(); showToast('المثال اتحمّل');
+  });
+
+  window.__sig = { buildSignature: buildSignature, cleanUrl: cleanUrl, displayUrl: displayUrl };
+})();
+</script>
+</body>
+</html>
