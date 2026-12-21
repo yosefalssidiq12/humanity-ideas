@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة سكريبتات وترتيب حلقات — درجة لكل سكريبت وترتيب مقترح</title>
+<meta name="description" content="الصق سكريبتات الحلقات، وهتطلعلك درجة لكل واحدة على 10 بمعايير ثابتة (هوك، قصة، خطوة عملية، CTA، الطول) وترتيب مقترح للنشر.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">بيشتغل جوه متصفحك · مجاني · مفيش سكريبتات بتطلع لأي سيرفر</span>
+  <h1>مراجعة سكريبتات وترتيب حلقات — درجة لكل سكريبت وترتيب مقترح</h1>
+  <p class="sub">الصق سكريبتات الحلقات، وهتطلعلك درجة لكل واحدة على 10 بمعايير ثابتة (هوك، قصة، خطوة عملية، CTA، الطول) وترتيب مقترح للنشر.</p>
+<div class="panel">
+  <h2>السكريبتات</h2>
+  <label class="f" for="raw">كل حلقة: سطر عنوان، بعدها السكريبت، وبين كل حلقة والتانية سطر فيه <code>===</code></label>
+  <textarea id="raw" style="min-height:180px" placeholder="حلقة 1: إزاي تبدأ&#10;لو لسه بتبدأ ومش عارف تبدأ منين…&#10;===&#10;حلقة 2: أفضل أدوات 2027&#10;في الفيديو ده هنتكلم عن 5 أدوات…"></textarea>
+  <div class="chips"><button type="button" id="sample">حمّل مثال (3 حلقات)</button></div>
+  <div class="actions">
+    <button class="primary" id="run" type="button">راجع السكريبتات</button>
+    <button id="copyReport" type="button" disabled>انسخ التقرير</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>الجدول</h2>
+  <div id="table"><div class="out empty">لسه مفيش مراجعة.</div></div>
+</div>
+
+<div class="panel">
+  <h2>ترتيب النشر المقترح</h2>
+  <div class="rows" id="order"><div class="out empty">—</div></div>
+</div>
+
+<div class="panel">
+  <h2>ملاحظات لكل حلقة</h2>
+  <div class="rows" id="notes"><div class="out empty">—</div></div>
+</div>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>المعايير ثابتة عشان تقارن حلقاتك بنفس الميزان كل مرة.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+
+  var WPS = 2.2; // كلمات في الثانية لكلام عربي متوسط
+
+  var CRITERIA = [
+    { id: 'hook', name: 'هوك في أول 15 ثانية', weight: 3,
+      test: function (text, head) { return /(لو|ليه|إزاي|ازاي|أغرب|اغرب|أكبر|أسرع|مش هتصدق|خطأ|الغلط|سؤال|\?|؟|\d)/.test(head); },
+      fix: 'ابدأ بسؤال أو رقم أو جملة صادمة في أول 15 ثانية.' },
+    { id: 'story', name: 'قصة أو مثال', weight: 2,
+      test: function (text) { return /(مرة|مثال|قصة|حصل|جربت|واحد|عميل|تجربة)/.test(text); },
+      fix: 'ضيف مثال حقيقي أو قصة قصيرة توضح الفكرة.' },
+    { id: 'steps', name: 'خطوة عملية', weight: 2,
+      test: function (text) { return /(خطوة|اعمل|جرب|ابدأ|الطريقة|خطوات|نفّذ|نفذ)/.test(text); },
+      fix: 'خلي فيه خطوة واحدة يقدر المشاهد يعملها بعد الفيديو.' },
+    { id: 'cta', name: 'دعوة لتفاعل (CTA)', weight: 2,
+      test: function (text) { return /(اشترك|اكتب|شارك|تابع|كومنت|علّق|علق|احفظ|سيبه|رأيك|رايك)/.test(text); },
+      fix: 'اقفل الفيديو بدعوة واضحة: اشترك / اكتب رأيك / احفظ.' },
+    { id: 'length', name: 'الطول مناسب (5-15 دقيقة)', weight: 1,
+      test: function (text) { var w = text.split(/\s+/).length; var d = w / WPS / 60; return d >= 5 && d <= 15; },
+      fix: 'خلي المدة بين 5 و15 دقيقة — أطول من كده بيفقد الناس.' }
+  ];
+
+  function parseScripts(raw) {
+    if (!raw || !raw.trim()) return [];
+    return raw.split(/^\s*={3,}\s*$/m).map(function (block) {
+      var lines = block.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+      if (!lines.length) return null;
+      var title = lines[0].length <= 60 ? lines[0] : 'حلقة بدون عنوان';
+      var body = lines.slice(1).join(' ') || lines[0];
+      return { title: title, body: body };
+    }).filter(Boolean);
+  }
+
+  function review(s) {
+    var words = s.body.split(/\s+/).filter(Boolean).length;
+    var seconds = Math.round(words / WPS);
+    var head = s.body.split(/\s+/).slice(0, 40).join(' ');
+    var checks = CRITERIA.map(function (c) {
+      var ok = c.test(s.body, head);
+      return { id: c.id, name: c.name, ok: ok, weight: c.weight, fix: ok ? null : c.fix };
+    });
+    var got = checks.reduce(function (acc, c) { return acc + (c.ok ? c.weight : 0); }, 0);
+    var max = CRITERIA.reduce(function (acc, c) { return acc + c.weight; }, 0);
+    return {
+      title: s.title,
+      words: words,
+      seconds: seconds,
+      duration: Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0'),
+      score: Math.round((got / max) * 100) / 10,
+      checks: checks,
+      fixes: checks.filter(function (c) { return !c.ok; }).map(function (c) { return c.fix; })
+    };
+  }
+
+  function reviewAll(raw) {
+    var list = parseScripts(raw).map(review);
+    var order = list.slice().sort(function (a, b) { return b.score - a.score; });
+    return { items: list, order: order };
+  }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  function reportText(r) {
+    var out = ['مراجعة السكريبتات', ''];
+    r.items.forEach(function (i) {
+      out.push('— ' + i.title + ' | ' + i.score + '/10 | ' + i.words + ' كلمة ≈ ' + i.duration);
+      i.checks.forEach(function (c) { out.push('   ' + (c.ok ? '✔' : '✘') + ' ' + c.name); });
+      i.fixes.forEach(function (f) { out.push('   → ' + f); });
+      out.push('');
+    });
+    out.push('ترتيب النشر المقترح:');
+    r.order.forEach(function (i, k) { out.push((k + 1) + '. ' + i.title + ' (' + i.score + '/10)'); });
+    return out.join('\n');
+  }
+
+  var el = { raw: document.getElementById('raw'), table: document.getElementById('table'), order: document.getElementById('order'),
+    notes: document.getElementById('notes'), copyReport: document.getElementById('copyReport') };
+  var result = null;
+
+  function render() {
+    result = reviewAll(el.raw.value);
+    if (!result.items.length) {
+      el.table.innerHTML = '<div class="out empty">مفيش سكريبتات — الصق سكريبت واحد على الأقل.</div>';
+      el.order.innerHTML = ''; el.notes.innerHTML = ''; el.copyReport.disabled = true; return;
+    }
+    el.table.innerHTML = '<table><tr><th>الحلقة</th><th>كلمات</th><th>المدة</th><th>الدرجة</th><th>ناقص</th></tr>' +
+      result.items.map(function (i) {
+        return '<tr><td>' + esc(i.title) + '</td><td>' + i.words + '</td><td>' + i.duration + '</td><td>' + i.score + '/10</td>' +
+          '<td>' + (i.checks.filter(function (c) { return !c.ok; }).map(function (c) { return c.name; }).join('، ') || 'مفيش') + '</td></tr>';
+      }).join('') + '</table>';
+    el.order.innerHTML = result.order.map(function (i, k) {
+      return '<div class="row"><div class="n">' + (k + 1) + '</div><div class="t">' + esc(i.title) +
+        ' <span class="tag">' + i.score + '/10</span></div></div>';
+    }).join('');
+    el.notes.innerHTML = result.items.map(function (i, k) {
+      return '<div class="row"><div class="n">' + (k + 1) + '</div><div class="t"><b>' + esc(i.title) + '</b>' +
+        i.checks.map(function (c) { return '<div>' + (c.ok ? '✔' : '✘') + ' ' + c.name + '</div>'; }).join('') +
+        (i.fixes.length ? '<div class="note">الإصلاح: ' + i.fixes.map(esc).join(' — ') + '</div>' : '') +
+        '</div></div>';
+    }).join('');
+    el.copyReport.disabled = false;
+  }
+
+  document.getElementById('run').addEventListener('click', render);
+  el.copyReport.addEventListener('click', function () {
+    if (!result) return;
+    var text = reportText(result);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { showToast('اتنسخ ✓'); }, function () { showToast('النسخ مش متاح'); });
+    else showToast('النسخ مش متاح');
+  });
+
+  document.getElementById('sample').addEventListener('click', function () {
+    el.raw.value = 'حلقة 1: إزاي تبدأ في 2027\n' +
+      'لو لسه بتبدأ ومش عارف تبدأ منين، الفيديو ده ليك. مرة واحدة كنت قاعد مستني اللحظة المناسبة، وضاعت سنة كاملة. ' +
+      'الخطوة الأولى: اختار حاجة واحدة صغيرة واعملها النهارده قبل ما تنام. اكتب رأيك في الكومنت واشترك لو عايز الجزء التاني.\n' +
+      '===\n' +
+      'حلقة 2: أفضل أدوات 2027\n' +
+      'في الفيديو ده هنتكلم عن 5 أدوات. الأداة الأولى بتوفر وقت، والتانية بتنظم شغلك. وفيه كمان أدوات تانية كتير. ' +
+      'الأدوات دي مفيدة جدًا لأي حد بيشتغل أونلاين وبتفرق في الشغل اليومي وبتحل مشاكل كبيرة جدًا وبتخلي الشغل أسهل وأسرع وأحسن بكتير من الأول.' +
+      '===\n' +
+      'حلقة 3: غلطة بيعملها كل حد\n' +
+      'الغلطة دي بتكلفك وقت وفلوس. مثلاً عميل عندي كان بيعمل كده وكل مرة يخسر شغل. جرب تعمل عكسها لمدة أسبوع وشوف الفرق. ' +
+      'علّق بأكبر غلطة عملتها، واحفظ الفيديو عشان ترجع له.';
+    showToast('المثال اتحمّل');
+  });
+
+  window.__scripts = { parseScripts: parseScripts, review: review, reviewAll: reviewAll, reportText: reportText };
+})();
+</script>
+</body>
+</html>
