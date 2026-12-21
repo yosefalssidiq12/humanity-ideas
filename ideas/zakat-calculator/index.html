@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الزكاة — نقد وذهب وأسهم وبضاعة في حساب واحد</title>
+<meta name="description" content="احسب زكاة مالك (2.5%) من النقد والذهب والأسهم والبضاعة والفلوس اللي لك عند الناس، بعد خصم الديون — مع النصاب وسبب الحكم.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">بيشتغل جوه متصفحك · مفيش أرقامك بتطلع لأي سيرفر · مجاني</span>
+  <h1>حاسبة الزكاة — نقد وذهب وأسهم وبضاعة في حساب واحد</h1>
+  <p class="sub">احسب زكاة مالك (2.5%) من النقد والذهب والأسهم والبضاعة والفلوس اللي لك عند الناس، بعد خصم الديون — مع النصاب وسبب الحكم.</p>
+<div class="panel">
+  <h2>الأموال</h2>
+  <div class="grid2">
+    <div><label class="f" for="cash">نقد وأرصدة بنكية</label><input type="number" id="cash" value="0" min="0" step="0.01"></div>
+    <div><label class="f" for="goldValue">قيمة الذهب (جنيه)</label><input type="number" id="goldValue" value="0" min="0" step="0.01"></div>
+    <div><label class="f" for="silverValue">قيمة الفضة (جنيه)</label><input type="number" id="silverValue" value="0" min="0" step="0.01"></div>
+    <div><label class="f" for="stocks">أسهم وصناديق</label><input type="number" id="stocks" value="0" min="0" step="0.01"></div>
+    <div><label class="f" for="business">بضاعة ومخزون (قيمة البيع)</label><input type="number" id="business" value="0" min="0" step="0.01"></div>
+    <div><label class="f" for="receivables">فلوس لك عند الناس (مرجوّة)</label><input type="number" id="receivables" value="0" min="0" step="0.01"></div>
+    <div><label class="f" for="debts">ديون عليك (حالّة)</label><input type="number" id="debts" value="0" min="0" step="0.01"></div>
+    <div><label class="f" for="goldGram">سعر جرام الذهب اليوم (جنيه)</label><input type="number" id="goldGram" value="0" min="0" step="0.01"></div>
+  </div>
+  <label class="f"><input type="checkbox" id="hawl" checked style="width:auto;margin-inline-end:8px">المال عدّى عليه حول (سنة قمرية)</label>
+  <div class="actions">
+    <button class="primary" id="calc" type="button">احسب الزكاة</button>
+    <button id="copy" type="button" disabled>انسخ التفصيل</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>النتيجة</h2>
+  <div class="out empty" id="result">املأ الأرقام واضغط «احسب الزكاة».</div>
+</div>
+
+<div class="panel">
+  <h2>التفصيل</h2>
+  <div class="rows" id="detail"><div class="out empty">—</div></div>
+</div>
+
+<p class="note">النصاب محسوب على 85 جرام ذهب (مذهب الجمهور) أو 595 جرام فضة. لو مدخلتش سعر الجرام، الحساب بيستخدم نصاب الفضة بسعر 0 ومش هيديك حكم صحيح — فالأفضل تكتب سعر الجرام.</p>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>النتيجة تقديرية — راجع عالم أو جهة إفتاء في حالتك.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+
+  var GOLD_NISAB_G = 85;
+  var SILVER_NISAB_G = 595;
+  var RATE = 0.025;
+
+  function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(/[^\d.\-]/g, '')); return isFinite(n) && n > 0 ? n : 0; }
+
+  function money(n) {
+    var s = (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, '');
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function computeZakat(input) {
+    var parts = [
+      { key: 'cash', label: 'نقد وأرصدة', value: num(input.cash) },
+      { key: 'goldValue', label: 'ذهب', value: num(input.goldValue) },
+      { key: 'silverValue', label: 'فضة', value: num(input.silverValue) },
+      { key: 'stocks', label: 'أسهم وصناديق', value: num(input.stocks) },
+      { key: 'business', label: 'بضاعة ومخزون', value: num(input.business) },
+      { key: 'receivables', label: 'فلوس لك عند الناس', value: num(input.receivables) }
+    ];
+    var assets = parts.reduce(function (s, p) { return s + p.value; }, 0);
+    var debts = num(input.debts);
+    var base = assets - debts;
+    if (base < 0) base = 0;
+
+    var gram = num(input.goldGram);
+    var nisabGold = gram > 0 ? gram * GOLD_NISAB_G : 0;
+    var nisab = nisabGold;             // gold nisab when the price is known
+    var nisabBasis = 'الذهب (85 جرام)';
+    if (!nisab) { nisab = 0; nisabBasis = 'غير محدد — اكتب سعر جرام الذهب'; }
+
+    var hawl = !!input.hawl;
+    var reached = nisab > 0 ? base >= nisab : null;
+    var zakat = (reached === true && hawl) ? base * RATE : 0;
+
+    return {
+      parts: parts, assets: assets, debts: debts, base: base,
+      nisab: nisab, nisabBasis: nisabBasis, reached: reached, hawl: hawl,
+      zakat: zakat,
+      note: reached === null ? 'اكتب سعر جرام الذهب عشان نحدد النصاب.'
+        : reached === false ? 'المال أقل من النصاب، فمفيش زكاة.'
+        : !hawl ? 'المال بلغ النصاب، لكن لسه ما عدّاش عليه حول — الزكاة بتجب بعد الحول.'
+        : 'المال بلغ النصاب وعدّى عليه حول — الزكاة واجبة.'
+    };
+  }
+
+  function detailLines(r) {
+    var lines = [];
+    r.parts.forEach(function (p) { if (p.value > 0) lines.push(p.label + ': ' + money(p.value) + ' جنيه'); });
+    lines.push('إجمالي الأموال: ' + money(r.assets) + ' جنيه');
+    if (r.debts > 0) lines.push('الديون المخصومة: -' + money(r.debts) + ' جنيه');
+    lines.push('الوعاء الزكوي: ' + money(r.base) + ' جنيه');
+    lines.push('النصاب (' + r.nisabBasis + '): ' + money(r.nisab) + ' جنيه');
+    lines.push('الحكم: ' + r.note);
+    lines.push('الزكاة المستحقة: ' + money(r.zakat) + ' جنيه');
+    return lines;
+  }
+
+  var el = { result: document.getElementById('result'), detail: document.getElementById('detail'), copy: document.getElementById('copy') };
+  var current = null;
+
+  function readForm() {
+    var o = {};
+    ['cash','goldValue','silverValue','stocks','business','receivables','debts','goldGram'].forEach(function (k) { o[k] = document.getElementById(k).value; });
+    o.hawl = document.getElementById('hawl').checked;
+    return o;
+  }
+
+  function render() {
+    var r = computeZakat(readForm());
+    current = r;
+    el.result.textContent = 'الزكاة المستحقة: ' + money(r.zakat) + ' جنيه\n' + r.note;
+    el.result.classList.remove('empty');
+    el.detail.innerHTML = detailLines(r).map(function (l) { return '<div class="row"><div class="t">' + l + '</div></div>'; }).join('');
+    el.copy.disabled = false;
+  }
+
+  document.getElementById('calc').addEventListener('click', render);
+  el.copy.addEventListener('click', function () {
+    if (!current) return;
+    var text = 'حساب الزكاة\n' + detailLines(current).join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { showToast('اتنسخ ✓'); }, function () { showToast('النسخ مش متاح'); });
+    else showToast('النسخ مش متاح');
+  });
+
+  window.__zakat = { computeZakat: computeZakat, detailLines: detailLines, money: money };
+})();
+</script>
+</body>
+</html>
