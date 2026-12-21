@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدرّب الغلطات — 3 دروس من يومك تتحول لقواعد تفتكرها قبل أي مهمة</title>
+<meta name="description" content="اكتب مهام يومك واللي غلط فيها، وهتلاقي 3 دروس + قواعد محفوظة تتقرأ قبل أي مهمة جديدة. كل حاجة على جهازك.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">القواعد بتتحفظ على جهازك · مفيش حاجة بتطلع لأي سيرفر · مجاني</span>
+  <h1>مدرّب الغلطات — 3 دروس من يومك تتحول لقواعد تفتكرها قبل أي مهمة</h1>
+  <p class="sub">اكتب مهام يومك واللي غلط فيها، وهتلاقي 3 دروس + قواعد محفوظة تتقرأ قبل أي مهمة جديدة. كل حاجة على جهازك.</p>
+<div class="panel">
+  <h2>١. مهام النهارده — واللي غلط فيها</h2>
+  <label class="f" for="log">اكتب كل مهمة في سطر، ولو حصلت غلطة اكتبها في نفس السطر</label>
+  <textarea id="log" placeholder="مثال:&#10;بعت عرض السعر للعميل وأنا ناسي أضيف ضريبة — اتصل يزعل&#10;نسيت أرد على رسالة المورد، افتكرت بعد يومين&#10;عدّلت على ملف التصميمات من غير نسخة احتياطية وخسرت نسخة قديمة"></textarea>
+  <div class="chips"><button type="button" id="sample">حمّل مثال</button></div>
+  <div class="actions">
+    <button class="primary" id="run" type="button">طلّع 3 دروس</button>
+    <button id="save" type="button" disabled>احفظ القواعد</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>٢. الدروس</h2>
+  <div class="rows" id="lessons"><div class="out empty">لسه مفيش دروس — اكتب مهامك واضغط «طلّع 3 دروس».</div></div>
+</div>
+
+<div class="panel">
+  <h2>٣. القواعد المحفوظة <span class="tag" id="ruleCount">0</span></h2>
+  <div class="rows" id="rules"><div class="out empty">مفيش قواعد محفوظة لسه.</div></div>
+  <div class="actions">
+    <button id="copyRules" type="button">انسخ كل القواعد</button>
+    <button id="exportRules" type="button">نزّل نسخة .json</button>
+    <button id="clearRules" type="button">امسح القواعد</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>٤. قبل أي مهمة — راجع القواعد دي</h2>
+  <label class="f" for="task">اكتب المهمة الجاية</label>
+  <textarea id="task" style="min-height:70px" placeholder="مثال: هبعت عرض سعر جديد لعميل"></textarea>
+  <div class="actions"><button id="check" type="button">شوف القواعد اللي تخصها</button></div>
+  <div class="rows" id="match" style="margin-top:10px"></div>
+</div>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>القاعدة الذهبية: الغلطة اللي مش بتتحول لقاعدة، هتتكرر.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+
+  var KEY = 'ghalatat_rules_v1';
+
+  var CATS = [
+    { id: 'money', name: 'فلوس', weight: 5,
+      words: /(سعر|فلوس|فاتورة|دفع|مبلغ|ضريبة|حساب|تكلفة|invoice|price|payment)/i,
+      insight: 'الرقم اللي مش متأكد منه أغلى من الوقت اللي هتوفره.',
+      rule: 'أي رقم فلوس قبل ما يتبعت: راجع المصدر، واكتب المبلغ بالحروف جنب الرقم.' },
+    { id: 'time', name: 'مواعيد', weight: 5,
+      words: /(ميعاد|موعد|معاد|متأخر|فات الميعاد|deadline|موعد نهائي)/i,
+      insight: 'النسيان مش مشكلة ذاكرة، المشكلة إن الميعاد مش في مكانه — الكالندر مش دماغك.',
+      rule: 'أي مهمة ليها ميعاد: حطها في الكالندر بميعاد بدء، وتنبيه قبلها بنص ساعة.' },
+    { id: 'comm', name: 'تواصل', weight: 4,
+      words: /(مردتش|رد|رسالة|عميل|مكالمة|واتساب|إيميل|email|whatsapp|call)/i,
+      insight: 'تأخير الرد بيخلي الطرف التاني يقلق، حتى لو الرد نفسه «مش جاهز».',
+      rule: 'أي رسالة لعميل: اقفل اليوم بردّ قصير، حتى لو الرد «وصلني وهردّ بكرة».' },
+    { id: 'files', name: 'ملفات', weight: 4,
+      words: /(ملف|نسخة|باك ?اب|backup|حفظ|خسرت|مسحت|ديليت|delete|تصميم)/i,
+      insight: 'الملف اللي مفيش منه نسخة معرّض يضيع في ثانية، ومش هتلاقي بديل.',
+      rule: 'قبل أي تعديل على ملف مهم: انسخ نسخة باسم وتاريخ الأول.' },
+    { id: 'quality', name: 'جودة', weight: 3,
+      words: /(غلط|خطأ|باگ|bug|مش شغال|مبشتغلش|تجربة|مراجعة|test)/i,
+      insight: 'التجربة الحقيقية بتكشف اللي المراجعة بالعين مش بتشوفه.',
+      rule: 'أي شغل هيتسلّم: جرّبه بنفسك على مثال حقيقي مرة واحدة قبل التسليم.' },
+    { id: 'planning', name: 'تخطيط', weight: 2,
+      words: /(بدأت|خطة|ترتيب|مش عارف|وقت ضايع|لخبطة|plan)/i,
+      insight: 'البداية الغامضة بتاخد وقت أكتر من التنفيذ نفسه.',
+      rule: 'قبل ما تبدأ: اكتب الخطوة الأولى في سطر، وابدأ بيها في أول 10 دقايق.' }
+  ];
+
+  function categoryOf(text) {
+    for (var i = 0; i < CATS.length; i++) if (CATS[i].words.test(text)) return CATS[i];
+    return null;
+  }
+
+  function splitLines(text) {
+    return (text || '').split('\n').map(function (l) { return l.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+  }
+
+  function lessonsFromLog(text) {
+    var lines = splitLines(text);
+    var scored = [];
+    lines.forEach(function (line, idx) {
+      var cat = categoryOf(line);
+      var isMistake = /(نسيت|غلط|خطأ|مردتش|متأخر|فات|خسرت|نسي|اتصل يزعل|مش شايف|مش منتبه)/.test(line);
+      if (!cat && !isMistake) return;
+      var c = cat || CATS[CATS.length - 1];
+      scored.push({
+        line: line,
+        cat: c,
+        score: c.weight + (isMistake ? 3 : 0) - idx * 0.1
+      });
+    });
+    scored.sort(function (a, b) { return b.score - a.score; });
+
+    var picked = [];
+    var usedCats = {};
+    scored.forEach(function (item) {
+      if (picked.length >= 3) return;
+      if (usedCats[item.cat.id] && picked.length >= 2) return;
+      usedCats[item.cat.id] = true;
+      picked.push(item);
+    });
+    // if the day had fewer signals, add preventive rules from untouched categories
+    var pool = CATS.slice().sort(function (a, b) { return b.weight - a.weight; });
+    for (var i = 0; i < pool.length && picked.length < 3; i++) {
+      if (usedCats[pool[i].id]) continue;
+      picked.push({ line: 'قاعدة وقائية من غير غلطة النهارده', cat: pool[i], score: 0 });
+      usedCats[pool[i].id] = true;
+    }
+    return picked.map(function (p) {
+      return {
+        mistake: p.line,
+        category: p.cat.name,
+        categoryId: p.cat.id,
+        insight: p.cat.insight,
+        rule: p.cat.rule
+      };
+    });
+  }
+
+  function loadRules() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) { return []; }
+  }
+
+  function saveRules(rules) {
+    try { localStorage.setItem(KEY, JSON.stringify(rules)); } catch (e) {}
+  }
+
+  function matchRules(task, rules) {
+    var cat = categoryOf(task);
+    var words = (task || '').toLowerCase().split(/[\s،,.:;!?]+/).filter(function (w) { return w.length > 2; });
+    return rules.map(function (r) {
+      var s = 0;
+      if (cat && cat.id === r.categoryId) s += 5;
+      words.forEach(function (w) { if ((r.rule + ' ' + (r.mistake || '')).toLowerCase().indexOf(w) !== -1) s += 1; });
+      return { rule: r, score: s };
+    }).filter(function (x) { return x.score > 0; })
+      .sort(function (a, b) { return b.score - a.score; })
+      .slice(0, 3)
+      .map(function (x) { return x.rule; });
+  }
+
+  var el = {
+    log: document.getElementById('log'),
+    run: document.getElementById('run'),
+    save: document.getElementById('save'),
+    lessons: document.getElementById('lessons'),
+    rules: document.getElementById('rules'),
+    ruleCount: document.getElementById('ruleCount'),
+    copyRules: document.getElementById('copyRules'),
+    exportRules: document.getElementById('exportRules'),
+    clearRules: document.getElementById('clearRules'),
+    task: document.getElementById('task'),
+    check: document.getElementById('check'),
+    match: document.getElementById('match')
+  };
+
+  var pending = [];
+
+  function renderLessons(list) {
+    if (!list.length) {
+      el.lessons.innerHTML = '<div class="out empty">مفيش حاجة اتلقطت — اكتب مهامك بشكل أوضح.</div>';
+      el.save.disabled = true;
+      return;
+    }
+    el.lessons.innerHTML = list.map(function (l, i) {
+      return '<div class="row"><div class="n">' + (i + 1) + '</div><div class="t">' +
+        '<div><b>الغلطة:</b> ' + escapeHtml(l.mistake) + ' <span class="tag">' + l.category + '</span></div>' +
+        '<div><b>الدرس:</b> ' + escapeHtml(l.insight) + '</div>' +
+        '<div><b>القاعدة:</b> ' + escapeHtml(l.rule) + '</div>' +
+        '</div></div>';
+    }).join('');
+    el.save.disabled = false;
+  }
+
+  function renderRules() {
+    var rules = loadRules();
+    el.ruleCount.textContent = rules.length;
+    if (!rules.length) {
+      el.rules.innerHTML = '<div class="out empty">مفيش قواعد محفوظة لسه.</div>';
+      return;
+    }
+    el.rules.innerHTML = rules.slice().reverse().map(function (r) {
+      return '<div class="row"><div class="t"><div>' + escapeHtml(r.rule) +
+        ' <span class="tag">' + escapeHtml(r.category) + '</span>' +
+        '<span class="tag">' + escapeHtml(r.date) + '</span></div></div></div>';
+    }).join('');
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function todayIso() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  el.run.addEventListener('click', function () {
+    pending = lessonsFromLog(el.log.value);
+    renderLessons(pending);
+  });
+
+  el.save.addEventListener('click', function () {
+    if (!pending.length) return;
+    var rules = loadRules();
+    var date = todayIso();
+    pending.forEach(function (l) {
+      var exists = rules.some(function (r) { return r.rule === l.rule; });
+      if (!exists) rules.push({ rule: l.rule, category: l.category, categoryId: l.categoryId, mistake: l.mistake, date: date });
+    });
+    saveRules(rules);
+    renderRules();
+    showToast('القواعد اتحفظت ✓');
+  });
+
+  el.copyRules.addEventListener('click', function () {
+    var rules = loadRules();
+    if (!rules.length) { showToast('مفيش قواعد'); return; }
+    var text = 'قواعد قبل أي مهمة:\n' + rules.map(function (r, i) { return (i + 1) + '. ' + r.rule; }).join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast('اتنسخت ✓'); }, function () { showToast('النسخ مش متاح'); });
+    } else { showToast('النسخ مش متاح'); }
+  });
+
+  el.exportRules.addEventListener('click', function () {
+    var rules = loadRules();
+    var blob = new Blob([JSON.stringify(rules, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'my-rules.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  });
+
+  el.clearRules.addEventListener('click', function () {
+    saveRules([]); renderRules(); showToast('اتمسحت');
+  });
+
+  el.check.addEventListener('click', function () {
+    var rules = loadRules();
+    if (!rules.length) { el.match.innerHTML = '<div class="out empty">مفيش قواعد محفوظة بعد — احفظ دروسك الأول.</div>'; return; }
+    var found = matchRules(el.task.value, rules);
+    if (!found.length) { el.match.innerHTML = '<div class="out empty">مفيش قاعدة قريبة من المهمة دي.</div>'; return; }
+    el.match.innerHTML = found.map(function (r, i) {
+      return '<div class="row"><div class="n">' + (i + 1) + '</div><div class="t">' + escapeHtml(r.rule) +
+        ' <span class="tag">' + escapeHtml(r.category) + '</span></div></div>';
+    }).join('');
+  });
+
+  document.getElementById('sample').addEventListener('click', function () {
+    el.log.value = 'بعت عرض السعر للعميل وأنا ناسي أضيف ضريبة — اتصل يزعل\n' +
+      'نسيت أرد على رسالة المورد، افتكرت بعد يومين\n' +
+      'عدّلت على ملف التصميمات من غير نسخة احتياطية وخسرت نسخة قديمة';
+    showToast('المثال اتحمّل');
+  });
+
+  renderRules();
+  window.__coach = { lessonsFromLog: lessonsFromLog, matchRules: matchRules, categoryOf: categoryOf };
+})();
+</script>
+</body>
+</html>
