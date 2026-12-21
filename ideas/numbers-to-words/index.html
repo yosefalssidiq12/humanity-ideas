@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأرقام بالحروف — اكتب المبلغ بالعربي جاهز للعقود والشيكات</title>
+<meta name="description" content="حوّل أي رقم لمبلغ مكتوب بالحروف العربية، مع العملة (جنيه/ريال/دولار) والكسور (قرش/هللة/سنت) — للمبالغ في العقود والفواتير والشيكات.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">بيشتغل جوه متصفحك · مجاني · بدون أي API</span>
+  <h1>الأرقام بالحروف — اكتب المبلغ بالعربي جاهز للعقود والشيكات</h1>
+  <p class="sub">حوّل أي رقم لمبلغ مكتوب بالحروف العربية، مع العملة (جنيه/ريال/دولار) والكسور (قرش/هللة/سنت) — للمبالغ في العقود والفواتير والشيكات.</p>
+<div class="panel">
+  <h2>المبلغ</h2>
+  <div class="grid2">
+    <div><label class="f" for="amount">الرقم</label><input type="text" id="amount" placeholder="1234567.50" inputmode="decimal"></div>
+    <div><label class="f" for="currency">العملة</label>
+      <select id="currency">
+        <option value="EGP">جنيه مصري</option>
+        <option value="SAR">ريال سعودي</option>
+        <option value="AED">درهم إماراتي</option>
+        <option value="USD">دولار</option>
+        <option value="EUR">يورو</option>
+      </select>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="convert" type="button">حوّل للحروف</button>
+    <button id="copy" type="button" disabled>انسخ</button>
+  </div>
+  <div class="chips">
+    <button type="button" data-sample="1250">1,250</button>
+    <button type="button" data-sample="1234567.50">1,234,567.50</button>
+    <button type="button" data-sample="3000">3,000</button>
+    <button type="button" data-sample="89.99">89.99</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>النتيجة</h2>
+  <div class="out empty" id="out">اكتب رقم واضغط «حوّل للحروف».</div>
+</div>
+
+<div class="panel">
+  <h2>الرقم مفكوك</h2>
+  <div class="rows" id="parts"><div class="out empty">—</div></div>
+</div>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>المبلغ بالحروف بيقلل الغلط في العقود والفواتير.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+
+  var ONES = ['صفر','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];
+  var TEENS = ['عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+  var TENS = ['', '', 'عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+  var HUNDREDS = ['', 'مئة','مئتان','ثلاثمئة','أربعمئة','خمسمئة','ستمئة','سبعمئة','ثمانمئة','تسعمئة'];
+
+  var SCALES = [
+    { single: '', dual: '', plural: '' },
+    { single: 'ألف', dual: 'ألفان', plural: 'آلاف' },
+    { single: 'مليون', dual: 'مليونان', plural: 'ملايين' },
+    { single: 'مليار', dual: 'ملياران', plural: 'مليارات' }
+  ];
+
+  var CURRENCIES = {
+    EGP: { one: 'جنيه', two: 'جنيهان', few: 'جنيهات', many: 'جنيهًا', sub: 'قرش', subMany: 'قرشًا' },
+    SAR: { one: 'ريال', two: 'ريالان', few: 'ريالات', many: 'ريالًا', sub: 'هللة', subMany: 'هللة' },
+    AED: { one: 'درهم', two: 'درهمان', few: 'دراهم', many: 'درهمًا', sub: 'فلس', subMany: 'فلسًا' },
+    USD: { one: 'دولار', two: 'دولاران', few: 'دولارات', many: 'دولارًا', sub: 'سنت', subMany: 'سنتًا' },
+    EUR: { one: 'يورو', two: 'يوروان', few: 'يوروات', many: 'يورو', sub: 'سنت', subMany: 'سنتًا' }
+  };
+
+  function belowThousand(n) {
+    var out = [];
+    var h = Math.floor(n / 100), rest = n % 100;
+    if (h > 0) out.push(HUNDREDS[h]);
+    if (rest >= 10 && rest < 20) out.push(TEENS[rest - 10]);
+    else {
+      var t = Math.floor(rest / 10), o = rest % 10;
+      if (o > 0) out.push(ONES[o]);
+      if (t > 0) out.push(TENS[t]);
+    }
+    return out.join(' و');
+  }
+
+  function groupWords(n, scaleIndex) {
+    var scale = SCALES[scaleIndex];
+    if (n === 0) return '';
+    if (scaleIndex === 0) return belowThousand(n);
+    if (n === 1) return scale.single;
+    if (n === 2) return scale.dual;
+    if (n >= 3 && n <= 10) return belowThousand(n) + ' ' + scale.plural;
+    return belowThousand(n) + ' ' + scale.single;
+  }
+
+  function numberToWords(value) {
+    var n = Math.floor(Math.abs(value));
+    if (n === 0) return ONES[0];
+    var groups = [];
+    var scale = 0;
+    while (n > 0) {
+      var part = n % 1000;
+      if (part > 0) groups.unshift({ n: part, scale: scale });
+      n = Math.floor(n / 1000);
+      scale++;
+    }
+    return groups.map(function (g) { return groupWords(g.n, g.scale); }).filter(Boolean).join(' و');
+  }
+
+  function parseAmount(raw) {
+    var cleaned = String(raw == null ? '' : raw).replace(/[^\d.,\-]/g, '').replace(/,/g, '');
+    if (!cleaned) return null;
+    var n = parseFloat(cleaned);
+    if (!isFinite(n)) return null;
+    return n;
+  }
+
+  function amountInWords(raw, currencyCode) {
+    var value = parseAmount(raw);
+    if (value === null) return { ok: false, text: 'اكتب رقم صحيح.' };
+    var neg = value < 0;
+    value = Math.abs(value);
+    var whole = Math.floor(value + 1e-9);
+    var frac = Math.round((value - whole) * 100);
+    if (frac === 100) { whole += 1; frac = 0; }
+    var cur = CURRENCIES[currencyCode] || CURRENCIES.EGP;
+
+    var main = numberToWords(whole) + ' ' + (whole === 1 ? cur.one : whole === 2 ? cur.two : whole >= 3 && whole <= 10 ? cur.few : cur.many);
+    var text = main;
+    if (frac > 0) {
+      text += ' و' + numberToWords(frac) + ' ' + (frac === 1 ? cur.sub : frac === 2 ? cur.sub + 'ان' : frac >= 3 && frac <= 10 ? cur.sub + 'ات' : cur.subMany);
+    }
+    if (neg) text = 'سالب ' + text;
+    return { ok: true, text: text, whole: whole, frac: frac, value: value };
+  }
+
+  var el = { amount: document.getElementById('amount'), currency: document.getElementById('currency'),
+    out: document.getElementById('out'), parts: document.getElementById('parts'), copy: document.getElementById('copy') };
+  var current = '';
+
+  function render() {
+    var r = amountInWords(el.amount.value, el.currency.value);
+    if (!r.ok) { el.out.textContent = r.text; el.out.classList.add('empty'); el.copy.disabled = true; current = ''; el.parts.innerHTML = ''; return; }
+    current = r.text;
+    el.out.textContent = r.text;
+    el.out.classList.remove('empty');
+    el.copy.disabled = false;
+    el.parts.innerHTML = '<div class="row"><div class="t">الصحيح: <b>' + r.whole + '</b></div></div>' +
+      '<div class="row"><div class="t">الكسور: <b>' + r.frac + '</b></div></div>' +
+      '<div class="row"><div class="t">الأرقام: <b>' + r.value.toLocaleString('en-US', { minimumFractionDigits: 2 }) + '</b></div></div>';
+  }
+
+  document.getElementById('convert').addEventListener('click', render);
+  el.currency.addEventListener('change', function () { if (el.amount.value) render(); });
+  el.copy.addEventListener('click', function () {
+    if (!current) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(current).then(function () { showToast('اتنسخ ✓'); }, function () { showToast('النسخ مش متاح'); });
+    else showToast('النسخ مش متاح');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sample]'), function (b) {
+    b.addEventListener('click', function () {
+      el.amount.value = b.getAttribute('data-sample');
+      render();
+    });
+  });
+
+  window.__words = { numberToWords: numberToWords, amountInWords: amountInWords, belowThousand: belowThousand };
+})();
+</script>
+</body>
+</html>
