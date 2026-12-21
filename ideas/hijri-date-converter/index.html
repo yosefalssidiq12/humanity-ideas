@@ -264,6 +264,9 @@
         if (n) { switchMode('h2g'); el.hYear.value = String(n.hijri.y); el.hMonth.value = '1'; el.hDay.value = '1'; renderH2G(n.date, n.hijri); }
       } else if (kind === 'hijriyear') {
         var h = hijriParts(today.getTime());
+        switchMode('g2h');
+        el.gDate.value = isoValue(today);
+        convert();
         el.main.textContent = 'احنا في سنة ' + h.y + ' هـ';
         el.sub.textContent = 'النهارده ' + formatHijri(h) + ' — ' + weekdayOf(today);
         showToast('السنة الهجرية الحالية');
