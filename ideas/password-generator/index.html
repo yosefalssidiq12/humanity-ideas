@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد كلمات المرور — عشوائية آمنة أو عبارة عربية سهلة الحفظ</title>
+<meta name="description" content="ولّد كلمة مرور قوية أو عبارة مرور عربية سهلة الحفظ. كل التوليد بيحصل في متصفحك باستخدام تشفير المتصفح، ومفيش كلمة مرور بتتبعت لأي سيرفر.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--danger:#f85149;--warn:#d29922}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 80% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(26px,4.4vw,38px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 18px;max-width:65ch;font-size:clamp(14px,2vw,17px)}
+  .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .tabs button{flex:1;font-family:inherit;font-size:15px;font-weight:600;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+  .tabs button.active{background:var(--panel2);color:var(--text);border-color:#3a4a5e}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .out{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;flex-wrap:wrap}
+  .out code{flex:1 1 260px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(15px,2.4vw,20px);
+    word-break:break-all;direction:ltr;text-align:left;color:#eaf6ee;letter-spacing:.02em}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  .bar{height:8px;border-radius:999px;background:#202a36;margin-top:14px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--danger);transition:width .25s,background .25s}
+  .strength{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+  .strength b{color:var(--text)}
+  .opts{margin-top:18px;display:grid;gap:12px}
+  label.chk{display:flex;align-items:center;gap:9px;font-size:15px;color:#cfd8e3;cursor:pointer}
+  label.chk input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+  .slider{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .slider input[type=range]{flex:1 1 220px;accent-color:var(--accent)}
+  .slider .val{font-variant-numeric:tabular-nums;font-weight:700;min-width:2.5em;text-align:center;color:#7ee787}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 18px}
+  .note{color:#6f7d8b;font-size:13px;margin-top:14px}
+  footer{margin-top:26px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  .words{margin-top:10px;font-size:13px;color:#6f7d8b}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">مجاني · بدون إعلانات · التوليد بيحصل في متصفحك · مفيش كلمة مرور بتتبعت لأي سيرفر</span>
+  <h1>مولّد كلمات المرور</h1>
+  <p class="sub">كلمة مرور عشوائية قوية، أو عبارة مرور عربية سهلة الحفظ ومقاومة للتخمين. التوليد كله بيستخدم تشفير المتصفح (crypto) مش أرقام عشوائية عادية.</p>
+
+  <div class="tabs" role="tablist">
+    <button id="tabRandom" class="active" type="button" role="tab">كلمة مرور عشوائية</button>
+    <button id="tabPhrase" type="button" role="tab">عبارة مرور عربية</button>
+  </div>
+
+  <section class="panel">
+    <div class="out">
+      <code id="result">…</code>
+      <button id="copyBtn" type="button">انسخ</button>
+      <button class="primary" id="regenBtn" type="button">ولّد تاني</button>
+    </div>
+
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="strength">
+      <span>القوة: <b id="strengthLabel">—</b></span>
+      <span>عشوائية: <b id="bitsLabel">—</b></span>
+      <span>وقت التخمين التقريبي: <b id="timeLabel">—</b></span>
+    </div>
+
+    <div class="opts" id="randomOpts">
+      <div class="slider">
+        <span>الطول</span>
+        <input type="range" id="len" min="8" max="64" value="20">
+        <span class="val" id="lenVal">20</span>
+      </div>
+      <div class="grid2">
+        <label class="chk"><input type="checkbox" id="useLower" checked> حروف صغيرة (a-z)</label>
+        <label class="chk"><input type="checkbox" id="useUpper" checked> حروف كبيرة (A-Z)</label>
+        <label class="chk"><input type="checkbox" id="useDigits" checked> أرقام (0-9)</label>
+        <label class="chk"><input type="checkbox" id="useSymbols" checked> رموز (!@#$…)</label>
+        <label class="chk"><input type="checkbox" id="noAmbiguous"> استبعد الحروف المتلخبطة (0 O 1 l I)</label>
+        <label class="chk"><input type="checkbox" id="guarantee" checked> لازم يكون فيه حرف من كل نوع</label>
+      </div>
+    </div>
+
+    <div class="opts hidden" id="phraseOpts">
+      <div class="slider">
+        <span>عدد الكلمات</span>
+        <input type="range" id="words" min="3" max="8" value="5">
+        <span class="val" id="wordsVal">5</span>
+      </div>
+      <div class="grid2">
+        <label class="chk"><input type="checkbox" id="addNumber" checked> ضيف رقم في الآخر</label>
+        <label class="chk"><input type="checkbox" id="addSymbol" checked> ضيف رمز في الآخر</label>
+        <label class="chk"><input type="checkbox" id="spaceSep"> افصل الكلمات بمسافة بدل الشرطة</label>
+      </div>
+      <div class="words" id="wordInfo"></div>
+    </div>
+
+    <p class="note">وقت التخمين محسوب على أساس 100 مليار محاولة في الثانية (مهاجم عن طريق GPU على قاعدة بيانات مسروقة)، وده أسوأ سيناريو. الحساب هنا تقريبي وبيوضح الفرق بين كلمة ضعيفة وكلمة قوية.</p>
+  </section>
+
+  <footer>
+    <span>من مشروع «أفكار البشرية» — فكرة كل ساعة.</span>
+    <span>النسخ والتوليد بيشتغلوا جوه متصفحك بس.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // Words chosen to be easy to type and remember, and to avoid near-duplicates.
+  var WORDLIST = ['باب','شمس','قمر','بحر','جبل','نهر','ورد','عصفور','كتاب','قلم','بيت','مفتاح','سحاب','مطر','نور','ظل','صوت','لون','طريق','جسر','حجر','رمل','موج','سفينة','شراع','نجمة','فجر','غروب','ليل','نهار','صيف','شتا','ربيع','خريف','شجرة','ورقة','جذر','ثمرة','حديقة','زهرة','نحلة','فراشة','سمكة','حصان','قطة','كلب','أسد','نمر','فيل','غزال','ثعلب','أرنب','دب','صقر','بومة','حمامة','غراب','ديك','دجاجة','بقرة','خروف','ماعز','جمل','حمار','قمح','شعير','ذرة','أرز','خبز','عسل','لبن','جبن','ماء','شاي','قهوة','سكر','ملح','فلفل','زيت','زيتون','عنب','تفاح','موز','برتقال','ليمون','رمان','تين','مانجا','بطيخ','فراولة','شمام','بيضة','طبق','كوب','ملعقة','شوكة','سكين','قدر','فرن','ثلاجة','طاولة','كرسي','سرير','بابا','نافذة','سلم','سقف','أرض','حيط','غرفة','مطبخ','حمام','مدرسة','جامعة','مكتب','حاسوب','هاتف','شاشة','لوحة','ورق','حبر','دفتر','محفظة','نقود','سوق','دكان','مدينة','قرية','شارع','ميدان','حدود','بلد','وطن','سفر','حقيبة','تذكرة','قطار','طائرة','سيارة','دراجة','مترو','محطة','مطار','ميناء','فندق','ضيوف','صديق','جار','أستاذ','طبيب','مهندس','صانع','فلاح','تاجر','نجار','حداد','خباز','صباح','مساء','ساعة','دقيقة','ثانية','أسبوع','شهر','سنة','عيد','فرح','حلم','أمل','صبر','شكر','سلام','حب','قلب','عقل','فكرة','كلمة','حكاية','قصة','شعر','لحن','صورة','رسم','خط','ضوء','ظلام','برد','حرارة','ريح','عاصفة','رعد','برق','قوس','جليد','ثلج','صحراء','واحة','كهف','نبع','بئر','سور','برج','قصر','خيمة','ساحة','علم','راية','قانون','عدل','حق','واجب','عمل','جهد','نجاح','فشل','تجربة','درس','امتحان','سؤال','جواب','رأي','خبر','رسالة','خطاب','عنوان','اسم','رقم','تاريخ','خريطة','دليل','سبيل','هدف','خطوة','رحلة','بداية','نهاية','قلعة','سيف','رمح','درع'];
+
+  var LOWER = 'abcdefghijkmnopqrstuvwxyz';
+  var UPPER = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  var DIGITS = '23456789';
+  var SYMBOLS = '!@#$%^&*-_=+?';
+  var AMBIGUOUS = /[0O1lI]/g;
+
+  function secureRandomInt(max) {
+    if (max <= 0) throw new Error('max must be positive');
+    var limit = Math.floor(0xFFFFFFFF / max) * max;
+    var arr = new Uint32Array(1);
+    var value;
+    do {
+      crypto.getRandomValues(arr);
+      value = arr[0];
+    } while (value >= limit);
+    return value % max;
+  }
+
+  function pick(str) {
+    return str.charAt(secureRandomInt(str.length));
+  }
+
+  function shuffle(chars) {
+    for (var i = chars.length - 1; i > 0; i--) {
+      var j = secureRandomInt(i + 1);
+      var tmp = chars[i]; chars[i] = chars[j]; chars[j] = tmp;
+    }
+    return chars;
+  }
+
+  function buildCharset(opts) {
+    var set = '';
+    if (opts.lower) set += LOWER;
+    if (opts.upper) set += UPPER;
+    if (opts.digits) set += DIGITS;
+    if (opts.symbols) set += SYMBOLS;
+    if (opts.noAmbiguous) set = set.replace(AMBIGUOUS, '');
+    return set;
+  }
+
+  function generatePassword(opts) {
+    var set = buildCharset(opts);
+    if (!set) throw new Error('empty charset');
+    var len = opts.length;
+    var chars = [];
+    var groups = [];
+    if (opts.lower) groups.push(opts.noAmbiguous ? LOWER.replace(AMBIGUOUS, '') : LOWER);
+    if (opts.upper) groups.push(opts.noAmbiguous ? UPPER.replace(AMBIGUOUS, '') : UPPER);
+    if (opts.digits) groups.push(opts.noAmbiguous ? DIGITS.replace(AMBIGUOUS, '') : DIGITS);
+    if (opts.symbols) groups.push(SYMBOLS);
+    if (opts.guarantee) {
+      var usable = groups.filter(function (g) { return g.length > 0; });
+      for (var i = 0; i < usable.length && i < len; i++) chars.push(pick(usable[i]));
+    }
+    while (chars.length < len) chars.push(pick(set));
+    return shuffle(chars).join('');
+  }
+
+  function generatePassphrase(opts) {
+    var words = [];
+    for (var i = 0; i < opts.wordCount; i++) words.push(WORDLIST[secureRandomInt(WORDLIST.length)]);
+    var out = words.join(opts.spaceSep ? ' ' : '-');
+    if (opts.addNumber) out += secureRandomInt(90) + 10;
+    if (opts.addSymbol) out += SYMBOLS.charAt(secureRandomInt(SYMBOLS.length));
+    return out;
+  }
+
+  function passwordEntropy(opts) {
+    var set = buildCharset(opts);
+    if (!set) return 0;
+    return opts.length * Math.log2(set.length);
+  }
+
+  function passphraseEntropy(opts) {
+    var bits = opts.wordCount * Math.log2(WORDLIST.length);
+    if (opts.addNumber) bits += Math.log2(90);
+    if (opts.addSymbol) bits += Math.log2(SYMBOLS.length);
+    return bits;
+  }
+
+  function crackTime(bits) {
+    // average guesses = 2^(bits-1); attacker does 1e11 guesses/second
+    var seconds = Math.pow(2, Math.max(bits - 1, 0)) / 1e11;
+    if (!isFinite(seconds)) return 'مليارات السنين';
+    var units = [
+      [1, 'ثانية', 'ثواني'],
+      [60, 'دقيقة', 'دقايق'],
+      [3600, 'ساعة', 'ساعات'],
+      [86400, 'يوم', 'أيام'],
+      [2592000, 'شهر', 'شهور'],
+      [31536000, 'سنة', 'سنين']
+    ];
+    if (seconds < 1) return 'أقل من ثانية';
+    var out = '';
+    for (var i = units.length - 1; i >= 0; i--) {
+      if (seconds >= units[i][0]) {
+        var n = seconds / units[i][0];
+        if (n > 1e6 && i === units.length - 1) return 'أكتر من مليون سنة';
+        out = Math.round(n) + ' ' + (Math.round(n) > 10 ? units[i][2] : units[i][1]);
+        break;
+      }
+    }
+    return out || 'أقل من ثانية';
+  }
+
+  function strengthOf(bits) {
+    if (bits < 40) return { label: 'ضعيفة', pct: Math.max(8, bits), color: '#f85149' };
+    if (bits < 60) return { label: 'متوسطة', pct: 45, color: '#d29922' };
+    if (bits < 80) return { label: 'قوية', pct: 72, color: '#2ea043' };
+    return { label: 'قوية جدًا', pct: 100, color: '#3fb950' };
+  }
+
+  var el = {
+    result: document.getElementById('result'),
+    copyBtn: document.getElementById('copyBtn'),
+    regenBtn: document.getElementById('regenBtn'),
+    bar: document.getElementById('barFill'),
+    strength: document.getElementById('strengthLabel'),
+    bits: document.getElementById('bitsLabel'),
+    time: document.getElementById('timeLabel'),
+    tabRandom: document.getElementById('tabRandom'),
+    tabPhrase: document.getElementById('tabPhrase'),
+    randomOpts: document.getElementById('randomOpts'),
+    phraseOpts: document.getElementById('phraseOpts'),
+    len: document.getElementById('len'),
+    lenVal: document.getElementById('lenVal'),
+    words: document.getElementById('words'),
+    wordsVal: document.getElementById('wordsVal'),
+    wordInfo: document.getElementById('wordInfo'),
+    toast: document.getElementById('toast')
+  };
+
+  var mode = 'random';
+  var current = '';
+
+  function randomOptions() {
+    return {
+      length: parseInt(el.len.value, 10),
+      lower: document.getElementById('useLower').checked,
+      upper: document.getElementById('useUpper').checked,
+      digits: document.getElementById('useDigits').checked,
+      symbols: document.getElementById('useSymbols').checked,
+      noAmbiguous: document.getElementById('noAmbiguous').checked,
+      guarantee: document.getElementById('guarantee').checked
+    };
+  }
+
+  function phraseOptions() {
+    return {
+      wordCount: parseInt(el.words.value, 10),
+      addNumber: document.getElementById('addNumber').checked,
+      addSymbol: document.getElementById('addSymbol').checked,
+      spaceSep: document.getElementById('spaceSep').checked
+    };
+  }
+
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    setTimeout(function () { el.toast.classList.remove('show'); }, 1500);
+  }
+
+  function update() {
+    var bits, value;
+    try {
+      if (mode === 'random') {
+        var o = randomOptions();
+        bits = passwordEntropy(o);
+        value = generatePassword(o);
+      } else {
+        var p = phraseOptions();
+        bits = passphraseEntropy(p);
+        value = generatePassphrase(p);
+      }
+    } catch (e) {
+      el.result.textContent = 'اختار نوع واحد على الأقل';
+      el.bar.style.width = '0%';
+      el.strength.textContent = '—';
+      el.bits.textContent = '—';
+      el.time.textContent = '—';
+      current = '';
+      return;
+    }
+    current = value;
+    el.result.textContent = value;
+    var s = strengthOf(bits);
+    el.bar.style.width = s.pct + '%';
+    el.bar.style.background = s.color;
+    el.strength.textContent = s.label;
+    el.bits.textContent = Math.round(bits) + ' بت';
+    el.time.textContent = crackTime(bits);
+  }
+
+  el.copyBtn.addEventListener('click', function () {
+    if (!current) return;
+    var done = function () { showToast('اتنسخت ✓'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(current).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = current; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { showToast('النسخ مش متاح'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  el.regenBtn.addEventListener('click', update);
+  el.len.addEventListener('input', function () { el.lenVal.textContent = el.len.value; update(); });
+  el.words.addEventListener('input', function () { el.wordsVal.textContent = el.words.value; update(); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[type=checkbox]'), function (cb) {
+    cb.addEventListener('change', update);
+  });
+
+  el.tabRandom.addEventListener('click', function () {
+    mode = 'random';
+    el.tabRandom.classList.add('active'); el.tabPhrase.classList.remove('active');
+    el.randomOpts.classList.remove('hidden'); el.phraseOpts.classList.add('hidden');
+    update();
+  });
+  el.tabPhrase.addEventListener('click', function () {
+    mode = 'phrase';
+    el.tabPhrase.classList.add('active'); el.tabRandom.classList.remove('active');
+    el.phraseOpts.classList.remove('hidden'); el.randomOpts.classList.add('hidden');
+    update();
+  });
+
+  el.wordInfo.textContent = 'القائمة فيها ' + WORDLIST.length + ' كلمة عربية شائعة، والكلمات بتختار عشوائيًا بتشفير المتصفح.';
+  el.lenVal.textContent = el.len.value;
+  el.wordsVal.textContent = el.words.value;
+
+  window.__gen = { generatePassword: generatePassword, generatePassphrase: generatePassphrase, passwordEntropy: passwordEntropy, passphraseEntropy: passphraseEntropy, WORDLIST: WORDLIST, crackTime: crackTime, strengthOf: strengthOf };
+  update();
+})();
+</script>
+</body>
+</html>
