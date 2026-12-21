@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراقب بوالص الشحن — رقم الشحنة والمبلغ والتاريخ من نص البوليصة</title>
+<meta name="description" content="الصق نص البوليصة أو رسالة الشركة، وهتلاقي رقم الشحنة والشركة والمبلغ والتاريخ والموبايل، وتضيفهم صف في شيت وتنزّلهم CSV.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">بيشتغل جوه متصفحك · مجاني · مفيش بيانات شحن بتطلع لأي سيرفر</span>
+  <h1>مراقب بوالص الشحن — رقم الشحنة والمبلغ والتاريخ من نص البوليصة</h1>
+  <p class="sub">الصق نص البوليصة أو رسالة الشركة، وهتلاقي رقم الشحنة والشركة والمبلغ والتاريخ والموبايل، وتضيفهم صف في شيت وتنزّلهم CSV.</p>
+<div class="panel">
+  <h2>نص البوليصة أو رسالة الشركة</h2>
+  <label class="f" for="raw">الصق بوليصة أو أكتر — كل شحنة في فقرة لوحدها</label>
+  <textarea id="raw" placeholder="مثال:&#10;أرامكس — رقم الشحنة 1234567890&#10;المبلغ: 450.00 جنيه — تاريخ 21/12/2026&#10;موبايل المستلم 01012345678"></textarea>
+  <div class="chips"><button type="button" id="sample">حمّل مثال (3 شحنات)</button></div>
+  <div class="actions">
+    <button class="primary" id="parse" type="button">اقرأ الشحنات</button>
+    <button id="addAll" type="button" disabled>ضيفهم للشيت</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>الشحنات اللي اتقريت <span class="tag" id="found">0</span></h2>
+  <div id="parsed"></div>
+</div>
+
+<div class="panel">
+  <h2>الشيت <span class="tag" id="savedCount">0</span></h2>
+  <div id="saved"></div>
+  <div class="actions">
+    <button id="exportCsv" type="button">نزّل CSV</button>
+    <button id="copyCsv" type="button">انسخ الصفوف</button>
+    <button id="clear" type="button">امسح الشيت</button>
+  </div>
+</div>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>لو معاك صورة، استخدم «انسخ النص من الصورة» في الموبايل والصقها هنا.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+  var KEY = 'shipments_v1';
+
+  var CARRIERS = [
+    { name: 'أرامكس', re: /(أرامكس|ارامكس|aramex)/i },
+    { name: 'SMSA', re: /(smsa|سمسا)/i },
+    { name: 'Bosta', re: /(bosta|بوسطة|بوستة)/i },
+    { name: 'Mylerz', re: /(mylerz|مایلرز|مايلرز)/i },
+    { name: 'DHL', re: /(dhl)/i },
+    { name: 'FedEx', re: /(fedex|فيدكس)/i },
+    { name: 'Egypt Post', re: /(مصر للبريد|البريد المصري|egypt ?post)/i },
+    { name: 'J&T', re: /(j&t|jnt)/i },
+    { name: 'ShipBlu', re: /(shipblu|شيب بلو)/i },
+    { name: 'R2S', re: /(r2s)/i },
+    { name: 'Aramex Gulf', re: /(aramex gulf)/i }
+  ];
+
+  var MONTHS = { 'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'ابريل':4,'مايو':5,'يونيو':6,'يوليو':7,'أغسطس':8,'اغسطس':8,'سبتمبر':9,'أكتوبر':10,'اكتوبر':10,'نوفمبر':11,'ديسمبر':12 };
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function findCarrier(text) {
+    for (var i = 0; i < CARRIERS.length; i++) if (CARRIERS[i].re.test(text)) return CARRIERS[i].name;
+    return 'غير معروف';
+  }
+
+  function findShipmentNumber(text) {
+    var m = text.match(/(?:رقم\s*الشحنة|شحنة|tracking|tracking\s*number|waybill|awb)\s*[:#\-]?\s*([A-Z0-9\-]{6,22})/i);
+    if (m) return m[1].replace(/-$/, '');
+    var m2 = text.match(/\b([A-Z]{2,4}\d{6,14})\b/);
+    if (m2) return m2[1];
+    var m3 = text.match(/\b(\d{8,16})\b/);
+    return m3 ? m3[1] : null;
+  }
+
+  function findAmount(text) {
+    var m = text.match(/(?:المبلغ|مبلغ|قيمة|إجمالي|اجمالي|amount|total|cod)\s*[:：]?\s*([\d,]+(?:\.\d{1,2})?)/i);
+    if (m) return parseFloat(m[1].replace(/,/g, ''));
+    var m2 = text.match(/([\d,]+(?:\.\d{1,2})?)\s*(?:جنيه|ج\.م|EGP|LE)/i);
+    return m2 ? parseFloat(m2[1].replace(/,/g, '')) : null;
+  }
+
+  function findDate(text) {
+    var iso = text.match(/(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)/);
+    if (iso) return iso[1] + '-' + iso[2] + '-' + iso[3];
+    var m = text.match(/(?<!\d)(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})(?!\d)/);
+    if (m) {
+      var d = parseInt(m[1], 10), mo = parseInt(m[2], 10), y = parseInt(m[3], 10);
+      if (y < 100) y += 2000;
+      if (mo > 12 && d <= 12) { var t = d; d = mo; mo = t; }
+      return y + '-' + pad(mo) + '-' + pad(d);
+    }
+    var m2 = text.match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (m2) return m2[0];
+    var m3 = text.match(/(\d{1,2})\s+([ء-ي]+)\s+(\d{4})/);
+    if (m3 && MONTHS[m3[2]]) return m3[3] + '-' + pad(MONTHS[m3[2]]) + '-' + pad(parseInt(m3[1], 10));
+    return null;
+  }
+
+  function findPhone(text) {
+    var m = text.match(/(?<!\d)(?:\+?20|0)1[0125]\d{8}(?!\d)/);
+    if (!m) return null;
+    var d = m[0].replace(/\D/g, '');
+    if (d.indexOf('20') === 0) d = '0' + d.slice(2);
+    return d;
+  }
+
+  function parseShipments(text) {
+    if (!text || !text.trim()) return [];
+    var blocks = text.split(/\n\s*\n/);
+    if (blocks.length === 1) {
+      var lines = text.split('\n');
+      blocks = [];
+      var buf = [];
+      lines.forEach(function (l) {
+        buf.push(l);
+        if (/(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4})/.test(l) && buf.length > 1) { blocks.push(buf.join('\n')); buf = []; }
+      });
+      if (buf.length) blocks.push(buf.join('\n'));
+    }
+    var out = [];
+    blocks.forEach(function (b) {
+      if (!b.trim()) return;
+      var num = findShipmentNumber(b);
+      if (!num) return;
+      out.push({
+        number: num,
+        carrier: findCarrier(b),
+        amount: findAmount(b),
+        date: findDate(b),
+        phone: findPhone(b),
+        raw: b.replace(/\s+/g, ' ').trim().slice(0, 120)
+      });
+    });
+    // dedupe inside the paste
+    var seen = {};
+    return out.filter(function (s) {
+      if (seen[s.number]) return false;
+      seen[s.number] = true;
+      return true;
+    });
+  }
+
+  function loadSaved() { try { var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : []; } catch (e) { return []; } }
+  function saveSaved(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  function csvCell(v) { var s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  var HEADER = ['shipment','carrier','amount','date','phone'];
+  function csvLines(list) { return [HEADER.join(',')].concat(list.map(function (s) { return [s.number, s.carrier, s.amount == null ? '' : s.amount, s.date || '', s.phone || ''].map(csvCell).join(','); })); }
+
+  var el = { raw: document.getElementById('raw'), parsed: document.getElementById('parsed'), saved: document.getElementById('saved'),
+    found: document.getElementById('found'), savedCount: document.getElementById('savedCount'), addAll: document.getElementById('addAll') };
+  var parsed = [];
+
+  function renderParsed() {
+    el.found.textContent = parsed.length;
+    if (!parsed.length) { el.parsed.innerHTML = '<div class="out empty">مفيش شحنات اتقريت — تأكد إن فيه رقم شحنة في النص.</div>'; el.addAll.disabled = true; return; }
+    el.parsed.innerHTML = '<table><tr><th>رقم الشحنة</th><th>الشركة</th><th>المبلغ</th><th>التاريخ</th><th>الموبايل</th></tr>' +
+      parsed.map(function (s) {
+        return '<tr><td>' + esc(s.number) + '</td><td>' + esc(s.carrier) + '</td><td>' + (s.amount == null ? '—' : s.amount) +
+          '</td><td>' + (s.date || '—') + '</td><td>' + (s.phone || '—') + '</td></tr>';
+      }).join('') + '</table>';
+    el.addAll.disabled = false;
+  }
+
+  function renderSaved() {
+    var list = loadSaved();
+    el.savedCount.textContent = list.length;
+    if (!list.length) { el.saved.innerHTML = '<div class="out empty">الشيت فاضي.</div>'; return; }
+    el.saved.innerHTML = '<table><tr><th>رقم الشحنة</th><th>الشركة</th><th>المبلغ</th><th>التاريخ</th><th>الموبايل</th></tr>' +
+      list.map(function (s) {
+        return '<tr><td>' + esc(s.number) + '</td><td>' + esc(s.carrier) + '</td><td>' + (s.amount == null ? '—' : s.amount) +
+          '</td><td>' + (s.date || '—') + '</td><td>' + (s.phone || '—') + '</td></tr>';
+      }).join('') + '</table>';
+  }
+
+  document.getElementById('parse').addEventListener('click', function () {
+    parsed = parseShipments(el.raw.value);
+    renderParsed();
+  });
+
+  el.addAll.addEventListener('click', function () {
+    var list = loadSaved();
+    var added = 0;
+    parsed.forEach(function (s) {
+      if (!list.some(function (x) { return x.number === s.number; })) { list.push(s); added++; }
+    });
+    saveSaved(list); renderSaved();
+    showToast(added + ' شحنة اتضافت ✓');
+  });
+
+  document.getElementById('exportCsv').addEventListener('click', function () {
+    var list = loadSaved();
+    if (!list.length) { showToast('الشيت فاضي'); return; }
+    var csv = csvLines(list).join('\n');
+    var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = 'shipments.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  });
+
+  document.getElementById('copyCsv').addEventListener('click', function () {
+    var list = loadSaved();
+    if (!list.length) { showToast('الشيت فاضي'); return; }
+    var csv = csvLines(list).join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(csv).then(function () { showToast('اتنسخ ✓'); }, function () { showToast('النسخ مش متاح'); });
+    else showToast('النسخ غير متاح');
+  });
+
+  document.getElementById('clear').addEventListener('click', function () { saveSaved([]); renderSaved(); showToast('اتمسح'); });
+
+  document.getElementById('sample').addEventListener('click', function () {
+    el.raw.value = 'أرامكس — رقم الشحنة 1234567890\nالمبلغ: 450.00 جنيه — تاريخ 21/12/2026\nموبايل المستلم 01012345678\n\n' +
+      'Bosta — tracking 987654321\nCOD: 1,250.50 EGP\nالتاريخ 2026-12-20\n\n' +
+      'SMSA Express — waybill: SMSA778899\nالمبلغ 300 جنيه — 19 ديسمبر 2026\nرقم الجوال 01198765432';
+    showToast('المثال اتحمّل');
+  });
+
+  renderSaved();
+  window.__ship = { parseShipments: parseShipments, csvLines: csvLines };
+})();
+</script>
+</body>
+</html>
