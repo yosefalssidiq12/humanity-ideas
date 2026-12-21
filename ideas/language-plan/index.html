@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطة لغة يومية — 20 دقيقة وتمرين كتابة يتصحح ومحادثة صوتية قصيرة</title>
+<meta name="description" content="خطة 20 دقيقة مقسومة (كلمات، استماع، كتابة، نطق) بتتغير كل يوم، مع تصحيح تمرين الكتابة بالأخطاء الشائعة، ونطق الجمل بصوت المتصفح.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">بيشتغل جوه متصفحك · مجاني · الصوت من المتصفح نفسه</span>
+  <h1>خطة لغة يومية — 20 دقيقة وتمرين كتابة يتصحح ومحادثة صوتية قصيرة</h1>
+  <p class="sub">خطة 20 دقيقة مقسومة (كلمات، استماع، كتابة، نطق) بتتغير كل يوم، مع تصحيح تمرين الكتابة بالأخطاء الشائعة، ونطق الجمل بصوت المتصفح.</p>
+<div class="panel">
+  <h2>الإعدادات</h2>
+  <div class="grid2">
+    <div><label class="f" for="lang">اللغة</label>
+      <select id="lang">
+        <option value="en">إنجليزي</option>
+        <option value="fr">فرنسي</option>
+        <option value="de">ألماني</option>
+        <option value="es">إسباني</option>
+      </select>
+    </div>
+    <div><label class="f" for="level">المستوى</label>
+      <select id="level"><option value="A2">A2 — مبتدئ</option><option value="B1" selected>B1 — متوسط</option><option value="B2">B2 — متقدم</option></select>
+    </div>
+  </div>
+  <div class="actions"><button class="primary" id="plan" type="button">طلّع خطة النهارده</button></div>
+</div>
+
+<div class="panel">
+  <h2>خطة الـ20 دقيقة</h2>
+  <div class="rows" id="blocks"><div class="out empty">اضغط «طلّع خطة النهارده».</div></div>
+</div>
+
+<div class="panel">
+  <h2>تمرين الكتابة <span class="tag" id="promptTag">—</span></h2>
+  <div class="out" id="prompt">—</div>
+  <label class="f" for="writing">اكتب هنا (40 كلمة على الأقل)</label>
+  <textarea id="writing" style="min-height:140px" placeholder="Write your answer here…"></textarea>
+  <div class="actions"><button class="primary" id="check" type="button">صحّح الكتابة</button></div>
+  <div id="feedback" class="rows" style="margin-top:10px"></div>
+</div>
+
+<div class="panel">
+  <h2>محادثة صوتية قصيرة</h2>
+  <div class="out" id="phrase">—</div>
+  <div class="actions">
+    <button id="speak" type="button">اسمع الجملة</button>
+    <button id="speakSlow" type="button">اسمعها ببطء</button>
+    <button id="nextPhrase" type="button">جملة تانية</button>
+  </div>
+  <p class="note">اسمع الجملة، قولها بصوت عالي 3 مرات، وبعدها اكتب نسختك منها في تمرين الكتابة. الصوت بيطلع من متصفحك، مفيش أي تسجيل بيتبعت.</p>
+</div>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>20 دقيقة كل يوم أحسن من 3 ساعات مرة في الأسبوع.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+
+  var WORDS = {
+    en: {
+      A2: [['improve','يحسّن'],['borrow','يستلف'],['quiet','هادي'],['arrive','يوصل'],['cheap','رخيص'],['busy','مشغول'],['safe','آمن'],['early','مبكر'],['advice','نصيحة'],['choose','يختار']],
+      B1: [['reliable','موثوق'],['deadline','آخر موعد'],['negotiate','يتفاوض'],['effort','مجهود'],['opportunity','فرصة'],['measure','يقيس'],['confident','واثق'],['avoid','يتجنب'],['increase','يزيد'],['available','متاح']],
+      B2: [['assumption','افتراض'],['trade-off','مقايضة'],['sustain','يحافظ على'],['insight','فكرة عميقة'],['leverage','يوظّف'],['outcome','نتيجة'],['constraint','قيد'],['ambiguous','غامض'],['credible','موثوق'],['feasible','قابل للتنفيذ']]
+    },
+    fr: { A2: [['bonjour','صباح الخير'],['merci','شكرًا'],['toujours','دايمًا'],['demain','غدًا'],['acheter','يشتري']],
+           B1: [['développer','يطوّر'],['pourtant','ومع ذلك'],['améliorer','يحسّن'],['rendez-vous','موعد'],['décision','قرار']],
+           B2: [['enjeu','رهان'],['davantage','أكثر'],['néanmoins','مع ذلك'],['hypothèse','فرضية'],['aboutir','يؤدي إلى']] },
+    de: { A2: [['arbeiten','يعمل'],['immer','دايمًا'],['kaufen','يشتري'],['morgen','غدًا'],['danke','شكرًا']],
+           B1: [['verbessern','يحسّن'],['Termin','موعد'],['Entscheidung','قرار'],['deshalb','لذلك'],['Erfahrung','خبرة']],
+           B2: [['Voraussetzung','شرط مسبق'],['dennoch','مع ذلك'],['Auswirkung','تأثير'],['nachhaltig','مستدام'],['Annahme','افتراض']] },
+    es: { A2: [['trabajar','يعمل'],['siempre','دايمًا'],['comprar','يشتري'],['mañana','غدًا'],['gracias','شكرًا']],
+           B1: [['mejorar','يحسّن'],['reunión','اجتماع'],['decisión','قرار'],['por eso','لذلك'],['experiencia','خبرة']],
+           B2: [['supuesto','افتراض'],['sin embargo','مع ذلك'],['impacto','تأثير'],['sostenible','مستدام'],['viable','قابل للتنفيذ']] }
+  };
+
+  var PROMPTS = {
+    en: ['Describe a problem you solved this week in 5 sentences.', 'Write a short message asking a colleague to move a meeting.', 'Explain why you chose your current job in 5 sentences.', 'Describe your morning routine using 3 time expressions.'],
+    fr: ['Décrivez votre journée en 5 phrases.', 'Écrivez un message pour demander un rendez-vous.'],
+    de: ['Beschreiben Sie Ihren Tag in 5 Sätzen.', 'Schreiben Sie eine kurze E-Mail an einen Kollegen.'],
+    es: ['Describe tu día en 5 frases.', 'Escribe un mensaje para pedir una reunión.']
+  };
+
+  var PHRASES = {
+    en: ['I would like to schedule a meeting for next week.', 'Could you send me the report by Friday?', 'I have been working on this project since Monday.', 'Let me know if you need anything else.'],
+    fr: ['Je voudrais fixer une réunion la semaine prochaine.', 'Pouvez-vous m’envoyer le rapport avant vendredi ?'],
+    de: ['Ich möchte nächste Woche einen Termin vereinbaren.', 'Können Sie mir den Bericht bis Freitag schicken?'],
+    es: ['Me gustaría programar una reunión la próxima semana.', '¿Puede enviarme el informe antes del viernes?']
+  };
+
+  var VOICE = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES' };
+
+  function dayIndex() {
+    var d = new Date();
+    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  }
+
+  function pick(list, offset) { return list[(dayIndex() + (offset || 0)) % list.length]; }
+
+  function buildPlan(lang, level) {
+    var pool = (WORDS[lang] && WORDS[lang][level]) || WORDS.en.B1;
+    var words = [];
+    for (var i = 0; i < 5; i++) words.push(pick(pool, i * 3));
+    var prompt = pick(PROMPTS[lang] || PROMPTS.en, 0);
+    var phrase = pick(PHRASES[lang] || PHRASES.en, 0);
+    return {
+      lang: lang, level: level, words: words, prompt: prompt, phrase: phrase,
+      blocks: [
+        { minutes: 4, title: 'مراجعة كلمات', body: 'راجع الـ5 كلمات دي واكتب جملة واحدة بكل كلمة: ' + words.map(function (w) { return w[0] + ' (' + w[1] + ')'; }).join(' — ') },
+        { minutes: 5, title: 'استماع', body: 'اسمع دقيقة من فيديو أو بودكاست بالمستوى ' + level + '، واكتب 3 كلمات جديدة سمعتها.' },
+        { minutes: 6, title: 'كتابة', body: prompt },
+        { minutes: 5, title: 'نطق', body: 'اسمع الجملة من الجزء الصوتي وقولها 3 مرات بصوت عالي، وبعدها سجّل نفسك وقارن.' }
+      ],
+      total: 20
+    };
+  }
+
+  function correctWriting(text, lang) {
+    var issues = [];
+    var t = (text || '').trim();
+    if (!t) return { score: 0, issues: [{ text: 'مفيش نص — اكتب 40 كلمة على الأقل.', type: 'error' }], words: 0 };
+    var words = t.split(/\s+/).filter(Boolean);
+    if (words.length < 40) issues.push({ text: 'الطول ' + words.length + ' كلمة — الهدف 40 على الأقل.', type: 'warn' });
+    if (lang === 'en') {
+      if (/[\u0600-\u06FF]/.test(t)) issues.push({ text: 'فيه حروف عربية جوه النص الإنجليزي.', type: 'error' });
+      if (/[a-z]/.test(t.charAt(0))) issues.push({ text: 'ابدأ الجملة بحرف كبير: «' + t.charAt(0).toUpperCase() + '…»', type: 'warn' });
+      if (/\bi\b/.test(t)) issues.push({ text: '«i» لازم تكون «I» بحرف كبير.', type: 'error' });
+      if (/\ba\s+[aeiouAEIOU]/.test(t)) issues.push({ text: 'قبل حرف متحرك استخدم «an» مش «a».', type: 'error' });
+      if (/\ban\s+[bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ]/.test(t)) issues.push({ text: 'قبل حرف ساكن استخدم «a» مش «an».', type: 'error' });
+    }
+    if (/\s{2,}/.test(t)) issues.push({ text: 'فيه مسافات مكررة.', type: 'warn' });
+    if (!/[.!?]$/.test(t)) issues.push({ text: 'اقفل الجملة الأخيرة بنقطة.', type: 'warn' });
+    var repeated = t.toLowerCase().match(/\b(\w+)\s+\1\b/);
+    if (repeated) issues.push({ text: 'كلمة مكررة: «' + repeated[1] + '».', type: 'warn' });
+    var sentences = t.split(/[.!?]+/).filter(function (s) { return s.trim().length > 0; });
+    if (sentences.length && words.length / sentences.length > 25) issues.push({ text: 'الجمل طويلة — قسّمها لجمل أقصر.', type: 'warn' });
+    var errors = issues.filter(function (i) { return i.type === 'error'; }).length;
+    var warns = issues.filter(function (i) { return i.type === 'warn'; }).length;
+    var score = Math.max(0, 10 - errors * 2 - warns);
+    return { score: score, issues: issues, words: words.length, sentences: sentences.length };
+  }
+
+  var el = { lang: document.getElementById('lang'), level: document.getElementById('level'), blocks: document.getElementById('blocks'),
+    prompt: document.getElementById('prompt'), promptTag: document.getElementById('promptTag'), writing: document.getElementById('writing'),
+    feedback: document.getElementById('feedback'), phrase: document.getElementById('phrase') };
+
+  var plan = null;
+  var phraseIndex = 0;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  function renderPlan() {
+    plan = buildPlan(el.lang.value, el.level.value);
+    el.blocks.innerHTML = plan.blocks.map(function (b) {
+      return '<div class="row"><div class="n">' + b.minutes + 'د</div><div class="t"><b>' + esc(b.title) + '</b><br>' + esc(b.body) + '</div></div>';
+    }).join('') + '<div class="note">الإجمالي: ' + plan.total + ' دقيقة</div>';
+    el.prompt.textContent = plan.prompt;
+    el.promptTag.textContent = plan.level;
+    renderPhrase();
+  }
+
+  function renderPhrase() {
+    var list = PHRASES[el.lang.value] || PHRASES.en;
+    el.phrase.textContent = list[phraseIndex % list.length];
+  }
+
+  function speak(slow) {
+    if (!('speechSynthesis' in window)) { showToast('الصوت مش متاح في المتصفح ده'); return; }
+    var text = el.phrase.textContent;
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = VOICE[el.lang.value] || 'en-US';
+    u.rate = slow ? 0.7 : 1;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }
+
+  function renderFeedback(res) {
+    var head = '<div class="row"><div class="t"><b>الدرجة: ' + res.score + '/10</b> — ' + res.words + ' كلمة' +
+      (res.sentences ? ' · ' + res.sentences + ' جملة' : '') + '</div></div>';
+    var body = res.issues.length
+      ? res.issues.map(function (i) { return '<div class="row"><div class="t">' + (i.type === 'error' ? '✘ ' : '⚠ ') + esc(i.text) + '</div></div>'; }).join('')
+      : '<div class="row"><div class="t">✔ مفيش أخطاء واضحة — جرّب تكتب أطول شوية.</div></div>';
+    el.feedback.innerHTML = head + body;
+  }
+
+  document.getElementById('plan').addEventListener('click', renderPlan);
+  document.getElementById('check').addEventListener('click', function () { renderFeedback(correctWriting(el.writing.value, el.lang.value)); });
+  document.getElementById('speak').addEventListener('click', function () { speak(false); });
+  document.getElementById('speakSlow').addEventListener('click', function () { speak(true); });
+  document.getElementById('nextPhrase').addEventListener('click', function () { phraseIndex++; renderPhrase(); });
+  el.lang.addEventListener('change', function () { phraseIndex = 0; renderPlan(); });
+  el.level.addEventListener('change', renderPlan);
+
+  renderPlan();
+  window.__lang = { buildPlan: buildPlan, correctWriting: correctWriting };
+})();
+</script>
+</body>
+</html>
