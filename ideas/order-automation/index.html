@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أوردرات ووردبريس — رسالة واتساب + Webhook + صف شيت من أوردر واحد</title>
+<meta name="description" content="اكتب بيانات الأوردر مرة واحدة، وتطلعلك رسالة واتساب جاهزة للعميل، وJSON جاهز للـ webhook، وصف CSV للشيت — من غير ما تكتب حاجة مرتين.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">بيشتغل جوه متصفحك · مفيش بيانات عملاء بتطلع لأي سيرفر · مجاني</span>
+  <h1>أوردرات ووردبريس — رسالة واتساب + Webhook + صف شيت من أوردر واحد</h1>
+  <p class="sub">اكتب بيانات الأوردر مرة واحدة، وتطلعلك رسالة واتساب جاهزة للعميل، وJSON جاهز للـ webhook، وصف CSV للشيت — من غير ما تكتب حاجة مرتين.</p>
+<div class="panel">
+  <h2>بيانات الأوردر</h2>
+  <div class="grid2">
+    <div><label class="f" for="customer">اسم العميل</label><input type="text" id="customer" placeholder="أحمد محمود"></div>
+    <div><label class="f" for="phone">الموبايل</label><input type="text" id="phone" placeholder="01012345678"></div>
+    <div><label class="f" for="product">المنتج</label><input type="text" id="product" placeholder="تيشيرت قطن — مقاس L"></div>
+    <div><label class="f" for="qty">الكمية</label><input type="number" id="qty" value="1" min="1"></div>
+    <div><label class="f" for="price">سعر الوحدة (جنيه)</label><input type="number" id="price" value="0" min="0" step="0.01"></div>
+    <div><label class="f" for="shipping">الشحن (جنيه)</label><input type="number" id="shipping" value="0" min="0" step="0.01"></div>
+    <div><label class="f" for="discount">الخصم (جنيه)</label><input type="number" id="discount" value="0" min="0" step="0.01"></div>
+    <div><label class="f" for="payment">طريقة الدفع</label>
+      <select id="payment">
+        <option value="cod">الدفع عند الاستلام</option>
+        <option value="transfer">تحويل بنكي</option>
+        <option value="wallet">محفظة إلكترونية</option>
+      </select>
+    </div>
+  </div>
+  <label class="f" for="address">العنوان</label>
+  <input type="text" id="address" placeholder="المعادي، القاهرة — شارع 9، عمارة 12">
+  <label class="f" for="notes">ملاحظات</label>
+  <input type="text" id="notes" placeholder="يتصل قبل التوصيل">
+  <div class="actions">
+    <button class="primary" id="build" type="button">اعمل الرسالة والـ webhook</button>
+    <button id="sample" type="button">حمّل مثال</button>
+    <button id="reset" type="button">امسح</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>رسالة واتساب للعميل</h2>
+  <div class="out empty" id="waOut">لسه مفيش أوردر.</div>
+  <div class="actions">
+    <button id="copyWa" type="button" disabled>انسخ الرسالة</button>
+    <button id="openWa" type="button" disabled>افتح واتساب بالرسالة</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>JSON جاهز للـ Webhook</h2>
+  <div class="out empty" id="jsonOut">—</div>
+  <div class="actions"><button id="copyJson" type="button" disabled>انسخ JSON</button></div>
+</div>
+
+<div class="panel">
+  <h2>صف الشيت (CSV)</h2>
+  <div class="out empty" id="csvOut">—</div>
+  <div class="actions"><button id="copyCsv" type="button" disabled>انسخ الصف</button></div>
+</div>
+
+<div class="panel">
+  <h2>أوردرات محفوظة <span class="tag" id="count">0</span></h2>
+  <div id="list" class="rows"></div>
+  <div class="actions">
+    <button id="saveOrder" type="button" disabled>احفظ الأوردر في القايمة</button>
+    <button id="exportAll" type="button">نزّل كل الأوردرات CSV</button>
+    <button id="clearAll" type="button">امسح القايمة</button>
+  </div>
+</div>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>نسخة تعمل بالنسخ واللصق — مش محتاجة أي إعداد على السيرفر.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+  var KEY = 'orders_v1';
+
+  function num(v) { var n = parseFloat(String(v).replace(/[^\d.\-]/g, '')); return isFinite(n) ? n : 0; }
+
+  function money(n) {
+    var s = (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, '');
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function normalizePhone(raw) {
+    var digits = String(raw || '').replace(/[^\d+]/g, '').replace(/^\+/, '');
+    if (digits.indexOf('00') === 0) digits = digits.slice(2);
+    if (/^01\d{9}$/.test(digits)) digits = '20' + digits.slice(1);        // Egypt local
+    if (/^1\d{9}$/.test(digits)) digits = '20' + digits;                  // Egypt without leading 0
+    return digits;
+  }
+
+  function computeTotals(o) {
+    var subtotal = o.qty * o.price;
+    var total = subtotal + o.shipping - o.discount;
+    if (total < 0) total = 0;
+    return { subtotal: subtotal, total: total };
+  }
+
+  var PAY = { cod: 'الدفع عند الاستلام', transfer: 'تحويل بنكي', wallet: 'محفظة إلكترونية' };
+
+  function buildOrder(form) {
+    var o = {
+      customer: form.customer.trim(),
+      phone: normalizePhone(form.phone),
+      product: form.product.trim(),
+      qty: Math.max(1, Math.round(num(form.qty))),
+      price: num(form.price),
+      shipping: num(form.shipping),
+      discount: num(form.discount),
+      address: form.address.trim(),
+      notes: form.notes.trim(),
+      payment: form.payment
+    };
+    var t = computeTotals(o);
+    o.subtotal = t.subtotal;
+    o.total = t.total;
+    o.orderId = 'ORD-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.floor(1000 + Math.random() * 9000);
+    o.date = new Date().toISOString().slice(0, 10);
+    return o;
+  }
+
+  function whatsappMessage(o) {
+    var lines = [];
+    lines.push('أهلاً ' + (o.customer || 'يا فندم') + ' 👋');
+    lines.push('تم تسجيل أوردرك رقم ' + o.orderId);
+    lines.push('');
+    lines.push('🛍️ ' + o.product + ' × ' + o.qty + ' = ' + money(o.subtotal) + ' جنيه');
+    if (o.shipping) lines.push('🚚 الشحن: ' + money(o.shipping) + ' جنيه');
+    if (o.discount) lines.push('🎁 الخصم: -' + money(o.discount) + ' جنيه');
+    lines.push('💰 الإجمالي: ' + money(o.total) + ' جنيه');
+    lines.push('💳 ' + (PAY[o.payment] || o.payment));
+    if (o.address) lines.push('📍 ' + o.address);
+    if (o.notes) lines.push('📝 ' + o.notes);
+    lines.push('');
+    lines.push('أي استفسار ابعتلي هنا. شكرًا لثقتك 🙏');
+    return lines.join('\n');
+  }
+
+  function webhookPayload(o) {
+    return JSON.stringify({
+      event: 'order.created',
+      order: {
+        id: o.orderId,
+        date: o.date,
+        status: 'pending',
+        customer: { name: o.customer, phone: o.phone, address: o.address },
+        items: [{ name: o.product, quantity: o.qty, unit_price: o.price, line_total: o.subtotal }],
+        shipping: o.shipping,
+        discount: o.discount,
+        total: o.total,
+        payment_method: o.payment,
+        notes: o.notes,
+        currency: 'EGP'
+      }
+    }, null, 2);
+  }
+
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/[",\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function csvRow(o) {
+    return [o.orderId, o.date, o.customer, o.phone, o.product, o.qty, o.price, o.subtotal,
+      o.shipping, o.discount, o.total, PAY[o.payment] || o.payment, o.address, o.notes].map(csvCell).join(',');
+  }
+
+  function csvHeader() {
+    return ['order_id','date','customer','phone','product','qty','unit_price','subtotal','shipping','discount','total','payment','address','notes'].join(',');
+  }
+
+  var el = {
+    customer: document.getElementById('customer'), phone: document.getElementById('phone'),
+    product: document.getElementById('product'), qty: document.getElementById('qty'),
+    price: document.getElementById('price'), shipping: document.getElementById('shipping'),
+    discount: document.getElementById('discount'), address: document.getElementById('address'),
+    notes: document.getElementById('notes'), payment: document.getElementById('payment'),
+    waOut: document.getElementById('waOut'), jsonOut: document.getElementById('jsonOut'), csvOut: document.getElementById('csvOut'),
+    copyWa: document.getElementById('copyWa'), openWa: document.getElementById('openWa'),
+    copyJson: document.getElementById('copyJson'), copyCsv: document.getElementById('copyCsv'),
+    saveOrder: document.getElementById('saveOrder'), list: document.getElementById('list'), count: document.getElementById('count')
+  };
+
+  var current = null;
+
+  function readForm() {
+    return {
+      customer: el.customer.value, phone: el.phone.value, product: el.product.value,
+      qty: el.qty.value, price: el.price.value, shipping: el.shipping.value,
+      discount: el.discount.value, address: el.address.value, notes: el.notes.value,
+      payment: el.payment.value
+    };
+  }
+
+  function copy(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(msg); }, function () { showToast('النسخ مش متاح'); });
+    } else { showToast('النسخ مش متاح'); }
+  }
+
+  function render() {
+    current = buildOrder(readForm());
+    el.waOut.textContent = whatsappMessage(current);
+    el.waOut.classList.remove('empty');
+    el.jsonOut.textContent = webhookPayload(current);
+    el.jsonOut.classList.remove('empty');
+    el.csvOut.textContent = csvRow(current);
+    el.csvOut.classList.remove('empty');
+    [el.copyWa, el.copyJson, el.copyCsv, el.saveOrder].forEach(function (b) { b.disabled = false; });
+    el.openWa.disabled = !current.phone;
+  }
+
+  function loadOrders() {
+    try { var raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : []; } catch (e) { return []; }
+  }
+  function saveOrders(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+
+  function renderList() {
+    var list = loadOrders();
+    el.count.textContent = list.length;
+    if (!list.length) { el.list.innerHTML = '<div class="out empty">مفيش أوردرات محفوظة.</div>'; return; }
+    el.list.innerHTML = list.slice().reverse().map(function (o) {
+      return '<div class="row"><div class="t"><b>' + esc(o.orderId) + '</b> — ' + esc(o.customer) +
+        ' <span class="tag">' + esc(o.product) + ' × ' + o.qty + '</span>' +
+        '<span class="tag">' + money(o.total) + ' جنيه</span>' +
+        '<span class="tag">' + esc(o.date) + '</span></div></div>';
+    }).join('');
+  }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  document.getElementById('build').addEventListener('click', render);
+  el.copyWa.addEventListener('click', function () { copy(el.waOut.textContent, 'الرسالة اتنسخت ✓'); });
+  el.copyJson.addEventListener('click', function () { copy(el.jsonOut.textContent, 'الـ JSON اتنسخ ✓'); });
+  el.copyCsv.addEventListener('click', function () { copy(el.csvOut.textContent, 'الصف اتنسخ ✓'); });
+  el.openWa.addEventListener('click', function () {
+    if (!current || !current.phone) { showToast('محتاج رقم موبايل صح'); return; }
+    var url = 'https://wa.me/' + current.phone + '?text=' + encodeURIComponent(el.waOut.textContent);
+    window.open(url, '_blank', 'noopener');
+  });
+  el.saveOrder.addEventListener('click', function () {
+    if (!current) return;
+    var list = loadOrders();
+    list.push(current);
+    saveOrders(list);
+    renderList();
+    showToast('الأوردر اتحفظ ✓');
+  });
+  document.getElementById('exportAll').addEventListener('click', function () {
+    var list = loadOrders();
+    if (!list.length) { showToast('مفيش أوردرات'); return; }
+    var csv = csvHeader() + '\n' + list.map(csvRow).join('\n');
+    var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = 'orders.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  });
+  document.getElementById('clearAll').addEventListener('click', function () {
+    saveOrders([]); renderList(); showToast('اتمسحت');
+  });
+  document.getElementById('reset').addEventListener('click', function () {
+    ['customer','phone','product','address','notes'].forEach(function (k) { el[k].value = ''; });
+    el.qty.value = 1; el.price.value = 0; el.shipping.value = 0; el.discount.value = 0;
+    el.waOut.textContent = 'لسه مفيش أوردر.'; el.jsonOut.textContent = '—'; el.csvOut.textContent = '—';
+    [el.waOut, el.jsonOut, el.csvOut].forEach(function (n) { n.classList.add('empty'); });
+    [el.copyWa, el.copyJson, el.copyCsv, el.saveOrder, el.openWa].forEach(function (b) { b.disabled = true; });
+    current = null;
+  });
+  document.getElementById('sample').addEventListener('click', function () {
+    el.customer.value = 'أحمد محمود';
+    el.phone.value = '01012345678';
+    el.product.value = 'تيشيرت قطن — مقاس L';
+    el.qty.value = 2; el.price.value = 350; el.shipping.value = 60; el.discount.value = 50;
+    el.address.value = 'المعادي، القاهرة — شارع 9، عمارة 12';
+    el.notes.value = 'يتصل قبل التوصيل';
+    render();
+    showToast('المثال اتحمّل');
+  });
+
+  renderList();
+  window.__orders = { buildOrder: buildOrder, whatsappMessage: whatsappMessage, webhookPayload: webhookPayload, csvRow: csvRow, csvHeader: csvHeader, normalizePhone: normalizePhone, money: money, computeTotals: computeTotals };
+})();
+</script>
+</body>
+</html>
