@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقارن النصوص — شوف اللي اتغير بين نسختين بالكلمة</title>
+<meta name="description" content="الصق النص القديم والجديد، وهتشوف اللي اتضاف واتشال بالكلمة أو بالسطر، مع نسبة التغيير — للمراجعة والتحرير.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">بيشتغل جوه متصفحك · مفيش نصوص بتطلع لأي سيرفر · مجاني</span>
+  <h1>مقارن النصوص — شوف اللي اتغير بين نسختين بالكلمة</h1>
+  <p class="sub">الصق النص القديم والجديد، وهتشوف اللي اتضاف واتشال بالكلمة أو بالسطر، مع نسبة التغيير — للمراجعة والتحرير.</p>
+<div class="panel">
+  <div class="grid2">
+    <div>
+      <label class="f" for="oldText">النص القديم</label>
+      <textarea id="oldText" style="min-height:150px" placeholder="الصق النسخة القديمة هنا"></textarea>
+    </div>
+    <div>
+      <label class="f" for="newText">النص الجديد</label>
+      <textarea id="newText" style="min-height:150px" placeholder="الصق النسخة الجديدة هنا"></textarea>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div><label class="f" for="mode">المقارنة</label>
+      <select id="mode"><option value="word">بالكلمة</option><option value="line">بالسطر</option></select>
+    </div>
+    <div><label class="f" for="ignoreSpace">تجاهل المسافات الزايدة</label>
+      <select id="ignoreSpace"><option value="yes">أيوه</option><option value="no">لأ</option></select>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="compare" type="button">قارن</button>
+    <button id="sample" type="button">حمّل مثال</button>
+    <button id="copy" type="button" disabled>انسخ التغييرات</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>الإحصائيات</h2>
+  <div class="out empty" id="stats">لسه مفيش مقارنة.</div>
+</div>
+
+<div class="panel">
+  <h2>الفرق</h2>
+  <div id="diff" class="out empty">—</div>
+</div>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>مناسب لمراجعة نسخ المقالات والعقود والسكريبتات.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+
+  function normalize(text, ignoreSpace) {
+    var t = String(text || '').replace(/\r\n?/g, '\n');
+    return ignoreSpace ? t.replace(/[ \t]+/g, ' ').trim() : t;
+  }
+
+  function tokenize(text, mode) {
+    if (mode === 'line') return text.split('\n');
+    return text.split(/\s+/).filter(function (w) { return w.length > 0; });
+  }
+
+  function lcsDiff(a, b) {
+    var n = a.length, m = b.length;
+    if (n * m > 4000000) throw new Error('too big');
+    var dp = [];
+    for (var i = 0; i <= n; i++) { dp.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) {
+      for (var j = m - 1; j >= 0; j--) {
+        dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    var ops = [];
+    i = 0; j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) { ops.push({ type: 'same', value: a[i] }); i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) { ops.push({ type: 'del', value: a[i] }); i++; }
+      else { ops.push({ type: 'ins', value: b[j] }); j++; }
+    }
+    while (i < n) { ops.push({ type: 'del', value: a[i] }); i++; }
+    while (j < m) { ops.push({ type: 'ins', value: b[j] }); j++; }
+    return ops;
+  }
+
+  function summarize(ops) {
+    var added = 0, removed = 0, same = 0;
+    ops.forEach(function (o) {
+      if (o.type === 'ins') added++;
+      else if (o.type === 'del') removed++;
+      else same++;
+    });
+    var total = same + removed;
+    var changePct = total ? Math.round(((added + removed) / (total + added)) * 100) : 0;
+    return { added: added, removed: removed, same: same, changePct: changePct };
+  }
+
+  function compare(oldText, newText, mode, ignoreSpace) {
+    var a = tokenize(normalize(oldText, ignoreSpace), mode);
+    var b = tokenize(normalize(newText, ignoreSpace), mode);
+    var ops = lcsDiff(a, b);
+    return { ops: ops, stats: summarize(ops), mode: mode };
+  }
+
+  function renderDiff(ops, mode) {
+    var html = '';
+    var sep = mode === 'line' ? '\n' : ' ';
+    var buffer = [];
+    function flush() {
+      if (!buffer.length) return;
+      html += '<div class="row" style="border-color:#243040"><div class="t" style="white-space:pre-wrap">' +
+        buffer.map(function (b) { return escapeHtml(b); }).join(sep) + '</div></div>';
+      buffer = [];
+    }
+    ops.forEach(function (o) {
+      if (o.type === 'same') { buffer.push(o.value); return; }
+      flush();
+      if (o.type === 'ins') {
+        html += '<div class="row" style="border-color:#1f5f37;background:#0f2016"><div class="t" style="white-space:pre-wrap">+ ' + escapeHtml(o.value) + '</div></div>';
+      } else {
+        html += '<div class="row" style="border-color:#5f2320;background:#1f1210"><div class="t" style="white-space:pre-wrap">− ' + escapeHtml(o.value) + '</div></div>';
+      }
+    });
+    flush();
+    return html || '<div class="out empty">مفيش فرق بين النصين.</div>';
+  }
+
+  function escapeHtml(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  function plainChanges(ops) {
+    var out = [];
+    ops.forEach(function (o) {
+      if (o.type === 'ins') out.push('+ ' + o.value);
+      else if (o.type === 'del') out.push('- ' + o.value);
+    });
+    return out.join('\n');
+  }
+
+  var el = { oldText: document.getElementById('oldText'), newText: document.getElementById('newText'), mode: document.getElementById('mode'),
+    ignoreSpace: document.getElementById('ignoreSpace'), stats: document.getElementById('stats'), diff: document.getElementById('diff'),
+    copy: document.getElementById('copy') };
+  var current = null;
+
+  function render() {
+    try {
+      current = compare(el.oldText.value, el.newText.value, el.mode.value, el.ignoreSpace.value === 'yes');
+    } catch (e) {
+      el.stats.textContent = 'النصين طويلين جدًا للمقارنة في المتصفح — قصّرهم أو قارن بالسطر.';
+      el.diff.innerHTML = ''; el.copy.disabled = true; return;
+    }
+    var s = current.stats;
+    el.stats.textContent = '+' + s.added + ' مضاف · −' + s.removed + ' محذوف · ' + s.changePct + '% تغيير' +
+      (s.added === 0 && s.removed === 0 ? ' — النصين متطابقين' : '');
+    el.stats.classList.remove('empty');
+    el.diff.innerHTML = renderDiff(current.ops, current.mode);
+    el.diff.classList.remove('empty');
+    el.copy.disabled = s.added === 0 && s.removed === 0;
+  }
+
+  document.getElementById('compare').addEventListener('click', render);
+  el.copy.addEventListener('click', function () {
+    if (!current) return;
+    var text = plainChanges(current.ops);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { showToast('اتنسخ ✓'); }, function () { showToast('النسخ مش متاح'); });
+    else showToast('النسخ مش متاح');
+  });
+  document.getElementById('sample').addEventListener('click', function () {
+    el.oldText.value = 'عرض سعر تصميم هوية بصرية. السعر 5000 جنيه. مدة التنفيذ أسبوعين. الدفع 50% مقدم.';
+    el.newText.value = 'عرض سعر تصميم هوية بصرية كاملة. السعر 6500 جنيه. مدة التنفيذ 3 أسابيع. الدفع 50% مقدم و50% عند التسليم.';
+    render();
+  });
+
+  window.__diff = { compare: compare, lcsDiff: lcsDiff, summarize: summarize, tokenize: tokenize };
+})();
+</script>
+</body>
+</html>
