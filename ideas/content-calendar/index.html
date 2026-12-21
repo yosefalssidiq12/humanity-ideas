@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جدول محتوى أسبوعي — 7 أيام مليانة أفكار جاهزة للنشر</title>
+<meta name="description" content="اختار مجالك وعدد البوستات، وهتطلعلك جدول أسبوعي بأفكار محددة لكل يوم (شكل + فكرة + هوك) وتنزّله CSV أو تنسخه.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">بيشتغل جوه متصفحك · مجاني · بدون أي API</span>
+  <h1>جدول محتوى أسبوعي — 7 أيام مليانة أفكار جاهزة للنشر</h1>
+  <p class="sub">اختار مجالك وعدد البوستات، وهتطلعلك جدول أسبوعي بأفكار محددة لكل يوم (شكل + فكرة + هوك) وتنزّله CSV أو تنسخه.</p>
+<div class="panel">
+  <h2>إعدادات الأسبوع</h2>
+  <div class="grid2">
+    <div><label class="f" for="niche">المجال</label>
+      <select id="niche">
+        <option value="marketing">تسويق ومحتوى</option>
+        <option value="business">بيزنس وريادة</option>
+        <option value="tech">تقنية وأدوات</option>
+        <option value="education">تعليم وكورسات</option>
+        <option value="personal">تطوير شخصي</option>
+      </select>
+    </div>
+    <div><label class="f" for="count">عدد البوستات في الأسبوع</label>
+      <select id="count"><option>3</option><option selected>5</option><option>7</option></select>
+    </div>
+    <div><label class="f" for="platform">المنصة الأساسية</label>
+      <select id="platform"><option>إنستجرام</option><option>لينكد إن</option><option>تيك توك</option><option>فيسبوك</option></select>
+    </div>
+    <div><label class="f" for="goal">الهدف</label>
+      <select id="goal"><option>زيادة متابعين</option><option>مبيعات</option><option>تفاعل</option><option>بناء سلطة</option></select>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="build" type="button">اعمل جدول الأسبوع</button>
+    <button id="copy" type="button" disabled>انسخ الجدول</button>
+    <button id="exportCsv" type="button" disabled>نزّل CSV</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>الجدول</h2>
+  <div id="table"><div class="out empty">لسه مفيش جدول.</div></div>
+</div>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>الأفكار من مكتبة قوالب — عدّلها على صوتك قبل النشر.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+
+  var DAYS = ['السبت','الأحد','الاتنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+
+  var FORMATS = ['ريل قصير', 'كاروسيل', 'بوست نصي', 'ستوري تفاعلي', 'فيديو شرح'];
+
+  var LIBRARY = {
+    marketing: [
+      { format: 'ريل قصير', idea: '٣ أخطاء بتقتل وصول بوستاتك', hook: 'لو بوستاتك بتوصل لناس قليلة، غالبًا بتعمل الغلطة دي' },
+      { format: 'كاروسيل', idea: 'خطة محتوى أسبوع في ٧ سلايدات', hook: 'الجدول اللي بيمنعني أقعد أفكر «أنشر إيه النهارده»' },
+      { format: 'بوست نصي', idea: 'قبل/بعد لحملة اشتغلت', hook: 'نفس المنتج، نفس الميزانية، النتيجة اتغيرت لما عملنا حاجتين' },
+      { format: 'ستوري تفاعلي', idea: 'استفتاء: إيه أصعب حاجة في التسويق؟', hook: 'صوّت وأنا هعمل بوست عن أكتر إجابة' },
+      { format: 'فيديو شرح', idea: 'إزاي تكتب هيدلاين في ٥ دقايق', hook: 'الهيدلاين هو ٨٠٪ من الإعلان — وده أسرع طريقة تكتبه' },
+      { format: 'ريل قصير', idea: 'أداة مجانية بتوفر ساعتين يوميًا', hook: 'بستخدمها كل يوم وبالنسبة لي هي أحسن من أدوات مدفوعة' },
+      { format: 'كاروسيل', idea: '٥ أفكار محتوى تقدر تنشرها النهارده', hook: 'مش محتاج أفكار جديدة، محتاج زوايا جديدة' }
+    ],
+    business: [
+      { format: 'ريل قصير', idea: 'أول ٣ شهور في البيزنس: اللي مكنتش أعرفه', hook: 'لو راجع تاني، هعمل ٣ حاجات مختلفة من اليوم الأول' },
+      { format: 'كاروسيل', idea: 'إزاي تسعّر خدمتك من غير ما تخسر العميل', hook: 'السعر مش رقم، السعر قصة قيمة' },
+      { format: 'بوست نصي', idea: 'درس من عميل رفض العرض', hook: 'أغلى درس اتعلمته مجاني — بس كان لازم أسمعه' },
+      { format: 'ستوري تفاعلي', idea: 'سؤال: إيه أكبر تحدي في شغلك؟', hook: 'اكتبلي في الرد وأنا هجاوب على كل واحد' },
+      { format: 'فيديو شرح', idea: 'إزاي تحسب تكلفة ساعتك الحقيقية', hook: 'لو مش عارف تكلفة ساعتك، مش هتعرف تسعّر' },
+      { format: 'ريل قصير', idea: 'غلطة الفاتورة اللي كلفتني عميل', hook: 'العميل مدفعش، وأنا اللي غلطت' },
+      { format: 'كاروسيل', idea: 'خطة أول ٩٠ يوم لمشروع جديد', hook: '٩٠ يوم كفاية تبني أساس أو تضيّع سنة' }
+    ],
+    tech: [
+      { format: 'ريل قصير', idea: 'أداة واحدة بتختصر ساعة من شغلي', hook: 'مش تطبيق مشهور، بس بيوفر وقت حقيقي' },
+      { format: 'كاروسيل', idea: '٥ اختصارات بتخلي شغلك أسرع', hook: 'كل اختصار هنا بيوفر دقايق، ومجموعهم ساعات' },
+      { format: 'بوست نصي', idea: 'إزاي تنظم ملفاتك في ١٠ دقايق', hook: 'الفوضى في الملفات بتكلفك أكتر من اللي بتفكر فيه' },
+      { format: 'ستوري تفاعلي', idea: 'استفتاء: إيه أكتر حاجة بتضيّع وقتك؟', hook: 'صوّت وأنا هعمل حل للأكتر' },
+      { format: 'فيديو شرح', idea: 'طريقة عملية لتنظيم المهام اليومية', hook: 'نفس الطريقة اللي بستخدمها كل صباح' },
+      { format: 'ريل قصير', idea: '٣ أدوات مجانية بديلة لمدفوعة', hook: 'بتدفع ليه وأنا بقولك البديل المجاني' },
+      { format: 'كاروسيل', idea: 'إزاي تختار أداة من ١٠ أدوات', hook: 'المعيار مش الشهرة، المعيار اللي بتحتاجه فعلًا' }
+    ],
+    education: [
+      { format: 'ريل قصير', idea: 'أسرع طريقة تتعلم مهارة جديدة', hook: '٨٠٪ من اللي بيدرسوا بيقفوا عند أول خطوة' },
+      { format: 'كاروسيل', idea: 'خطة مراجعة قبل الامتحان في ٧ أيام', hook: 'مش محتاج تذاكر أكتر، محتاج تراجع أذكى' },
+      { format: 'بوست نصي', idea: 'اللي كنت فاكره مذاكرة وطلع مش مذاكرة', hook: 'قراءة ٣ ساعات مش مذاكرة — دي إحساس بالمذاكرة' },
+      { format: 'ستوري تفاعلي', idea: 'سؤال: إيه المادة اللي بتتعبك؟', hook: 'ردّ عليّا وأنا هبعتلك خطة' },
+      { format: 'فيديو شرح', idea: 'إزاي تحل مسألة مش فاهمها', hook: 'خطوة واحدة بتفرق: اكتب المعطيات الأول' },
+      { format: 'ريل قصير', idea: 'طريقة تفتكر بيها أي حاجة', hook: 'التكرار مش الحل — الاسترجاع هو الحل' },
+      { format: 'كاروسيل', idea: '٥ مصادر مجانية تستحق وقتك', hook: 'مصادر مجانية أحسن من كورسات مدفوعة' }
+    ],
+    personal: [
+      { format: 'ريل قصير', idea: 'عادة صغيرة غيّرت يومي', hook: 'مش محتاج نظام كامل، محتاج ١٠ دقايق ثابتة' },
+      { format: 'كاروسيل', idea: '٧ أسئلة تراجع بيها أسبوعك', hook: '٧ دقايق كل جمعة توضحلك أسبوعك راح فين' },
+      { format: 'بوست نصي', idea: 'اللي اتعلمته من شهر من غير سوشيال', hook: 'قفلت التطبيقات شهر، وده اللي حصل' },
+      { format: 'ستوري تفاعلي', idea: 'استفتاء: بتصحى بدري ولا بتحاول؟', hook: 'صوّت بصراحة' },
+      { format: 'فيديو شرح', idea: 'إزاي تخطط يومك في ٥ دقايق', hook: 'خطة اليوم مش قائمة مهام، دي ٣ أولويات' },
+      { format: 'ريل قصير', idea: 'حاجة واحدة تعملها قبل النوم', hook: 'دقيقتين قبل النوم بيغيروا صباحك' },
+      { format: 'كاروسيل', idea: '٥ كتب غيّرت طريقة تفكيري', hook: 'مش قائمة قراءة، دي قائمة قرارات' }
+    ]
+  };
+
+  function pick(seed, list) { return list[seed % list.length]; }
+
+  function buildCalendar(input) {
+    var count = parseInt(input.count, 10) || 5;
+    var pool = LIBRARY[input.niche] || LIBRARY.marketing;
+    var slots = [];
+    // spread the posts across the week: e.g. 5 posts -> days 0,1,2,4,5
+    var dayIndexes = [];
+    for (var i = 0; i < count; i++) {
+      dayIndexes.push(Math.round((i * 6) / Math.max(count - 1, 1)));
+    }
+    dayIndexes = dayIndexes.filter(function (v, i, arr) { return arr.indexOf(v) === i; });
+    var used = {};
+    dayIndexes.forEach(function (d, i) {
+      var idx = i;
+      var item = pool[idx % pool.length];
+      while (used[item.idea] && Object.keys(used).length < pool.length) {
+        idx++;
+        item = pool[idx % pool.length];
+      }
+      used[item.idea] = true;
+      slots.push({
+        day: DAYS[d],
+        format: item.format,
+        idea: item.idea,
+        hook: item.hook,
+        platform: input.platform,
+        goal: input.goal
+      });
+    });
+    return { slots: slots, niche: input.niche, count: slots.length };
+  }
+
+  function toCsv(cal) {
+    var rows = [['day','format','idea','hook','platform','goal']];
+    cal.slots.forEach(function (s) { rows.push([s.day, s.format, s.idea, s.hook, s.platform, s.goal]); });
+    return rows.map(function (r) {
+      return r.map(function (c) { var v = String(c == null ? '' : c).replace(/"/g, '""'); return /[",\n]/.test(v) ? '"' + v + '"' : v; }).join(',');
+    }).join('\n');
+  }
+
+  function toText(cal) {
+    return cal.slots.map(function (s) {
+      return s.day + ' — ' + s.format + ': ' + s.idea + '\n   هوك: ' + s.hook;
+    }).join('\n\n');
+  }
+
+  var el = { table: document.getElementById('table'), copy: document.getElementById('copy'), exportCsv: document.getElementById('exportCsv') };
+  var current = null;
+
+  function render() {
+    current = buildCalendar({
+      niche: document.getElementById('niche').value,
+      count: document.getElementById('count').value,
+      platform: document.getElementById('platform').value,
+      goal: document.getElementById('goal').value
+    });
+    el.table.innerHTML = '<table><tr><th>اليوم</th><th>الشكل</th><th>الفكرة</th><th>الهوك</th></tr>' +
+      current.slots.map(function (s) {
+        return '<tr><td>' + s.day + '</td><td>' + s.format + '</td><td>' + s.idea + '</td><td style="color:#93a1af">' + s.hook + '</td></tr>';
+      }).join('') + '</table>' +
+      '<div class="note">' + current.slots.length + ' بوست على ' + document.getElementById('platform').value + ' — الهدف: ' + document.getElementById('goal').value + '</div>';
+    el.copy.disabled = false; el.exportCsv.disabled = false;
+  }
+
+  document.getElementById('build').addEventListener('click', render);
+  el.copy.addEventListener('click', function () {
+    if (!current) return;
+    var text = toText(current);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { showToast('اتنسخ ✓'); }, function () { showToast('النسخ مش متاح'); });
+    else showToast('النسخ مش متاح');
+  });
+  el.exportCsv.addEventListener('click', function () {
+    if (!current) return;
+    var blob = new Blob(['\ufeff' + toCsv(current)], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = 'content-calendar.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  });
+
+  window.__calendar = { buildCalendar: buildCalendar, toCsv: toCsv, toText: toText };
+})();
+</script>
+</body>
+</html>
