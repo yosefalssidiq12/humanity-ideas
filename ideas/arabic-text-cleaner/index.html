@@ -149,7 +149,8 @@
   function fixPunctuation(text) {
     var out = text.replace(/[ \t\u00A0]+([،؛؟!.,:])/g, '$1');
     out = arabizePunctuation(out);
-    out = out.replace(/([،؛؟!])(?=[^\s،؛؟!.,:0-9])/g, '$1 ');
+    // add a space after a mark only before a word: never before a quote, bracket or another mark
+    out = out.replace(/([،؛؟!])(?=[^\s،؛؟!.,:0-9"'«»()\[\]{}])/g, '$1 ');
     return out;
   }
 
