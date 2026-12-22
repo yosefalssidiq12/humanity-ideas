@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد أسئلة مراجعة — من ملاحظاتك لاختبار نفسك في دقيقة</title>
+<meta name="description" content="الصق ملاحظاتك أو نقاط المذاكرة، وهتطلعلك أسئلة فراغات مع الإجابات — للمراجعة قبل الامتحان أو الاجتماع.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">بيشتغل جوه متصفحك · مجاني · بدون إنترنت</span>
+  <h1>مولّد أسئلة مراجعة — من ملاحظاتك لاختبار نفسك في دقيقة</h1>
+  <p class="sub">الصق ملاحظاتك أو نقاط المذاكرة، وهتطلعلك أسئلة فراغات مع الإجابات — للمراجعة قبل الامتحان أو الاجتماع.</p>
+<div class="panel">
+  <h2>ملاحظاتك</h2>
+  <label class="f" for="notes">كل فكرة أو جملة في سطر — الجمل لازم تكون كاملة عشان السؤال يطلع مفهوم</label>
+  <textarea id="notes" style="min-height:170px" placeholder="مثال:&#10;الزكاة بتجب على المال اللي عدّى عليه حول وبلغ النصاب&#10;نصاب الذهب 85 جرام&#10;معدل الزكاة 2.5% من الوعاء الزكوي"></textarea>
+  <div class="grid2" style="margin-top:12px">
+    <div><label class="f" for="count">عدد الأسئلة</label><select id="count"><option>5</option><option selected>8</option><option>12</option></select></div>
+    <div><label class="f" for="hide">إيه اللي يتشال</label>
+      <select id="hide"><option value="key">الكلمات المفتاحية</option><option value="number">الأرقام بس</option><option value="both" selected>الاتنين</option></select>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="build" type="button">طلّع الأسئلة</button>
+    <button id="sample" type="button">حمّل مثال</button>
+    <button id="toggleAll" type="button" disabled>اظهر/اخفي كل الإجابات</button>
+    <button id="copy" type="button" disabled>انسخ الأسئلة</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>الأسئلة <span class="tag" id="stat">0</span></h2>
+  <div class="rows" id="questions"><div class="out empty">لسه مفيش أسئلة.</div></div>
+</div>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>الاسترجاع (تفتكر الإجابة) أقوى من إعادة القراءة بمرات.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+
+  var STOP = /^(من|في|على|عن|إلى|الى|اللي|التي|الذي|هو|هي|مع|بعد|قبل|كل|أي|اي|ده|دي|كان|كانت|يكون|بت|بـ|و|أو|او|ثم|لكن|حتى|عشان|لأن|لان)$/;
+
+  function splitSentences(text) {
+    return (text || '').split(/\n|(?<=[.!؟])\s+/).map(function (s) { return s.replace(/\s+/g, ' ').trim(); })
+      .filter(function (s) { return s.split(/\s+/).length >= 3; });
+  }
+
+  function pickTerm(sentence, mode) {
+    var words = sentence.split(/\s+/);
+    var candidates = [];
+    words.forEach(function (w, i) {
+      var clean = w.replace(/[.,،؛:!؟?()]/g, '');
+      if (!clean) return;
+      if (STOP.test(clean)) return;
+      var isNumber = /^[\d٠-٩]+([.,][\d٠-٩]+)?%?$/.test(clean);
+      if (mode === 'number' && !isNumber) return;
+      if (!isNumber && clean.length < 3) return;
+      candidates.push({ word: w, index: i, length: clean.length, isNumber: isNumber });
+    });
+    if (!candidates.length) return null;
+    // a number is the most useful thing to hide; otherwise the first meaningful word
+    var numbers = candidates.filter(function (c) { return c.isNumber; });
+    if (numbers.length) return numbers[0];
+    var solid = candidates.filter(function (c) { return c.length >= 4; });
+    if (solid.length) return solid[0];
+    return candidates.slice().sort(function (a, b) { return b.length - a.length; })[0];
+  }
+
+  function buildQuiz(notes, count, mode) {
+    var sentences = splitSentences(notes);
+    var out = [];
+    var seen = {};
+    for (var i = 0; i < sentences.length && out.length < count; i++) {
+      var s = sentences[i];
+      if (seen[s]) continue;
+      seen[s] = true;
+      var term = pickTerm(s, mode === 'both' ? 'key' : mode);
+      if (!term) continue;
+      var words = s.split(/\s+/);
+      var answer = words[term.index].replace(/[.,،؛:!؟?()]/g, '');
+      var blanked = words.slice();
+      blanked[term.index] = '______';
+      out.push({ question: blanked.join(' '), answer: answer });
+    }
+    return out;
+  }
+
+  function toText(quiz) {
+    return quiz.map(function (q, i) { return (i + 1) + '. ' + q.question + '\n   الإجابة: ' + q.answer; }).join('\n\n');
+  }
+
+  var el = { notes: document.getElementById('notes'), questions: document.getElementById('questions'),
+    stat: document.getElementById('stat'), toggleAll: document.getElementById('toggleAll'), copy: document.getElementById('copy') };
+  var quiz = [];
+  var showing = {};
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  function render() {
+    quiz = buildQuiz(el.notes.value, parseInt(document.getElementById('count').value, 10), document.getElementById('hide').value);
+    showing = {};
+    el.stat.textContent = quiz.length;
+    if (!quiz.length) {
+      el.questions.innerHTML = '<div class="out empty">مفيش جمل كفاية — اكتب سطور كاملة (4 كلمات على الأقل).</div>';
+      el.toggleAll.disabled = true; el.copy.disabled = true; return;
+    }
+    el.questions.innerHTML = quiz.map(function (q, i) {
+      return '<div class="row"><div class="n">' + (i + 1) + '</div><div class="t">' + esc(q.question) +
+        '<div style="margin-top:6px"><button type="button" data-show="' + i + '">اظهر الإجابة</button>' +
+        ' <span class="tag" id="ans-' + i + '" style="display:none">' + esc(q.answer) + '</span></div></div></div>';
+    }).join('');
+    Array.prototype.forEach.call(el.questions.querySelectorAll('[data-show]'), function (b) {
+      b.addEventListener('click', function () {
+        var i = b.getAttribute('data-show');
+        var span = document.getElementById('ans-' + i);
+        showing[i] = !showing[i];
+        span.style.display = showing[i] ? 'inline-block' : 'none';
+        b.textContent = showing[i] ? 'اخفي الإجابة' : 'اظهر الإجابة';
+      });
+    });
+    el.toggleAll.disabled = false; el.copy.disabled = false;
+  }
+
+  document.getElementById('build').addEventListener('click', render);
+  el.toggleAll.addEventListener('click', function () {
+    var anyHidden = quiz.some(function (_, i) { return !showing[i]; });
+    quiz.forEach(function (_, i) {
+      showing[i] = anyHidden;
+      var span = document.getElementById('ans-' + i);
+      if (span) span.style.display = anyHidden ? 'inline-block' : 'none';
+      var btn = el.questions.querySelector('[data-show="' + i + '"]');
+      if (btn) btn.textContent = anyHidden ? 'اخفي الإجابة' : 'اظهر الإجابة';
+    });
+  });
+  el.copy.addEventListener('click', function () {
+    var text = toText(quiz);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { showToast('اتنسخ ✓'); }, function () { showToast('النسخ مش متاح'); });
+    else showToast('النسخ مش متاح');
+  });
+  document.getElementById('sample').addEventListener('click', function () {
+    el.notes.value = 'الزكاة بتجب على المال اللي عدّى عليه حول وبلغ النصاب\n' +
+      'نصاب الذهب 85 جرام\n' +
+      'معدل الزكاة 2.5% من الوعاء الزكوي\n' +
+      'الديون الحالّة بتتخصم من الوعاء الزكوي قبل حساب الزكاة\n' +
+      'تقويم أم القرى هو التقويم الهجري المستخدم في السعودية';
+    render(); showToast('المثال اتحمّل');
+  });
+
+  window.__quiz = { buildQuiz: buildQuiz, toText: toText, splitSentences: splitSentences };
+})();
+</script>
+</body>
+</html>
