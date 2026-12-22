@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة سعر الساعة — إيه أقل سعر تقبل بيه كفريلانسر؟</title>
+<meta name="description" content="احسب سعر ساعتك الحقيقي من دخلك المطلوب ومصاريفك وساعات الفوترة الفعلية — قبل ما تقول رقم في أي مشروع.">
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--panel2:#1a222c;--line:#243040;--text:#e8eef4;--muted:#93a1af;--accent:#3fb950;--accent2:#2ea043;--warn:#d29922;--danger:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -10%,#13291d 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+  .badge{display:inline-block;font-size:13px;color:#7ee787;background:#12251a;border:1px solid #23503a;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,4.2vw,36px);margin:0 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:70ch;font-size:clamp(14px,2vw,17px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  textarea,input[type=text],input[type=number],select{width:100%;font-family:inherit;font-size:15px;background:var(--panel2);
+    color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;line-height:1.7}
+  textarea{min-height:120px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:#3a4a5e}
+  .fieldrow{display:flex;flex-wrap:wrap;gap:12px}
+  .fieldrow > div{flex:1 1 180px}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;cursor:pointer}
+  button:hover{background:#222c38}
+  button.primary{background:var(--accent2);border-color:var(--accent2);color:#04140a}
+  button.primary:hover{background:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .out{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:15px;min-height:80px}
+  .out.empty{color:#5b6672}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .row .n{color:#7ee787;font-weight:700;min-width:1.6em}
+  .row .t{flex:1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:#9fd0ac;margin-inline-start:6px}
+  .tag.warn{color:#e3b341;border-color:#4a3a12}
+  .tag.bad{color:#ff9c8a;border-color:#4a1f1a}
+  .note{color:#6f7d8b;font-size:13px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:transparent;color:#9fd0ac;border-color:#2b4a37}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{color:var(--muted);font-weight:600}
+  footer{margin-top:24px;color:#6f7d8b;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1f6f43;color:#eaffef;
+    padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .hidden{display:none}
+  a{color:#7ee787}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">بيشتغل جوه متصفحك · مجاني · مفيش أرقام مالية بتطلع من جهازك</span>
+  <h1>حاسبة سعر الساعة — إيه أقل سعر تقبل بيه كفريلانسر؟</h1>
+  <p class="sub">احسب سعر ساعتك الحقيقي من دخلك المطلوب ومصاريفك وساعات الفوترة الفعلية — قبل ما تقول رقم في أي مشروع.</p>
+<div class="panel">
+  <h2>أرقامك</h2>
+  <div class="grid2">
+    <div><label class="f" for="net">الدخل الشهري الصافي اللي عايزه (جنيه)</label><input type="number" id="net" value="30000" min="0" step="100"></div>
+    <div><label class="f" for="expenses">مصاريف الشغل الشهرية (إنترنت، أدوات، مواصلات)</label><input type="number" id="expenses" value="3000" min="0" step="100"></div>
+    <div><label class="f" for="tax">الضرائب (%)</label><input type="number" id="tax" value="15" min="0" step="1"></div>
+    <div><label class="f" for="hours">ساعات الفوترة في الأسبوع</label><input type="number" id="hours" value="25" min="1" step="1"></div>
+    <div><label class="f" for="vacation">أسابيع إجازة في السنة</label><input type="number" id="vacation" value="4" min="0" step="1"></div>
+  </div>
+  <div class="actions"><button class="primary" id="calc" type="button">احسب سعر الساعة</button></div>
+</div>
+
+<div class="panel">
+  <h2>النتيجة</h2>
+  <div class="out empty" id="result">املأ أرقامك واضغط «احسب».</div>
+</div>
+
+<div class="panel">
+  <h2>سيناريوهات</h2>
+  <div class="rows" id="scenarios"><div class="out empty">—</div></div>
+</div>
+
+<div class="panel">
+  <h2>تقدير مشروع سريع</h2>
+  <label class="f" for="projHours">عدد الساعات المتوقعة للمشروع</label>
+  <input type="number" id="projHours" value="20" min="1" step="1">
+  <div class="actions"><button id="est" type="button">احسب سعر المشروع</button></div>
+  <div class="out empty" id="projOut" style="margin-top:10px">—</div>
+</div>
+  <footer>
+    <span>من مشروع «أفكار البشرية».</span>
+    <span>الرقم ده أرضية التفاوض، مش السعر النهائي — المشروع اللي فيه مخاطرة يستاهل أكتر.</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1500);}
+(function () {
+  'use strict';
+
+  function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(/[^\d.\-]/g, '')); return isFinite(n) && n > 0 ? n : 0; }
+  function money(n) { var s = (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, ''); return s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  function computeRate(input) {
+    var net = num(input.net);
+    var expenses = num(input.expenses);
+    var tax = Math.min(num(input.tax), 90);
+    var hoursWeek = Math.max(1, num(input.hours) || 1);
+    var vacation = Math.min(num(input.vacation), 20);
+    var weeks = Math.max(1, 52 - vacation);
+    var billableHours = hoursWeek * weeks;
+    var grossYear = (net + expenses) * 12 / (1 - tax / 100);
+    var hourly = billableHours ? grossYear / billableHours : 0;
+    return {
+      net: net, expenses: expenses, tax: tax, hoursWeek: hoursWeek, vacation: vacation,
+      weeks: weeks, billableHours: billableHours, grossYear: grossYear,
+      hourly: hourly, dayRate: hourly * 8, weekRate: hourly * hoursWeek,
+      effectiveMonthlyGross: grossYear / 12
+    };
+  }
+
+  function scenario(base, deltaHours, deltaVacation) {
+    var r = computeRate({ net: base.net, expenses: base.expenses, tax: base.tax, hours: base.hoursWeek + deltaHours, vacation: base.vacation + deltaVacation });
+    return r;
+  }
+
+  var el = { result: document.getElementById('result'), scenarios: document.getElementById('scenarios'),
+    projHours: document.getElementById('projHours'), projOut: document.getElementById('projOut') };
+  var current = null;
+
+  function readForm() {
+    return {
+      net: document.getElementById('net').value, expenses: document.getElementById('expenses').value,
+      tax: document.getElementById('tax').value, hours: document.getElementById('hours').value,
+      vacation: document.getElementById('vacation').value
+    };
+  }
+
+  function render() {
+    current = computeRate(readForm());
+    if (!current.net) { el.result.textContent = 'اكتب الدخل اللي عايزه الأول.'; el.result.classList.add('empty'); return; }
+    el.result.textContent =
+      'سعر ساعتك: ' + money(current.hourly) + ' جنيه\n' +
+      'يوم شغل (8 ساعات): ' + money(current.dayRate) + ' جنيه\n' +
+      'أسبوع شغل (' + current.hoursWeek + ' ساعة): ' + money(current.weekRate) + ' جنيه\n' +
+      'محتاج تحقق سنويًا: ' + money(current.grossYear) + ' جنيه قبل الضرايب\n' +
+      'ساعات فوترة متاحة في السنة: ' + Math.round(current.billableHours) + ' ساعة (' + current.weeks + ' أسبوع × ' + current.hoursWeek + ' ساعة)';
+    el.result.classList.remove('empty');
+
+    var list = [
+      { label: 'زيادة ساعة فوترة أسبوعيًا', r: scenario(current, 1, 0) },
+      { label: 'زيادة 5 ساعات فوترة أسبوعيًا', r: scenario(current, 5, 0) },
+      { label: 'إجازة 8 أسابيع بدل ' + current.vacation, r: scenario(current, 0, 8 - current.vacation) }
+    ];
+    el.scenarios.innerHTML = list.map(function (x) {
+      var diff = x.r.hourly - current.hourly;
+      var sign = diff >= 0 ? '+' : '−';
+      return '<div class="row"><div class="t">' + x.label + ': <b>' + money(x.r.hourly) + ' جنيه/ساعة</b> ' +
+        '<span class="tag">' + sign + money(Math.abs(diff)) + '</span></div></div>';
+    }).join('');
+  }
+
+  document.getElementById('calc').addEventListener('click', render);
+  document.getElementById('est').addEventListener('click', function () {
+    if (!current) render();
+    if (!current) return;
+    var h = Math.max(1, num(el.projHours.value) || 1);
+    var price = current.hourly * h;
+    el.projOut.textContent = 'سعر المشروع: ' + money(price) + ' جنيه (' + h + ' ساعة × ' + money(current.hourly) + ')\n' +
+      'لو المشروع هيتأخر أسبوع زيادة، ضيف 20% احتياطي: ' + money(price * 1.2) + ' جنيه.';
+    el.projOut.classList.remove('empty');
+  });
+
+  window.__rate = { computeRate: computeRate, money: money };
+})();
+</script>
+</body>
+</html>
